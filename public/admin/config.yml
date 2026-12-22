@@ -10,7 +10,7 @@ backend:
 app_title: Quản lý tiệm hoa
 logo:
   src: /logo-mark.png
-site_url: https://example.com
+site_url: https://tiem-hoa-cua-linh.pages.dev
 
 media_folder: /src/assets/uploads
 public_folder: /src/assets/uploads
