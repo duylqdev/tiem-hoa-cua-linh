@@ -147,17 +147,16 @@ footer small { font-size: 14px; }
   .wait { opacity: 0; translate: 0 36px; }
   .rise { transition: opacity .7s ease-out, translate .7s cubic-bezier(.2, .7, .3, 1); }
 
-  /* 4. A few petals drift down behind the top section */
-  /* kept off the headline, where a petal could look like an accent mark */
-  .petals { display: block; position: absolute; inset: 0 0 0 46%; z-index: -1; overflow: clip; pointer-events: none; }
-  .petals i { position: absolute; left: var(--x); top: -30px; width: var(--s); height: var(--s); border-radius: 90% 10% 90% 10%; background: var(--c); opacity: .75; animation: fall var(--t) linear var(--d) infinite; }
-  @media (max-width: 760px) { .petals { inset: 52% 0 0; } }
-  @keyframes fall {
-    from { transform: translate(0, 0) rotate(0); }
-    25% { transform: translate(var(--w), 190px) rotate(110deg) rotateY(50deg); }
-    50% { transform: translate(0, 380px) rotate(200deg); }
-    75% { transform: translate(var(--w), 570px) rotate(310deg) rotateY(50deg); }
-    to { transform: translate(0, 760px) rotate(420deg); }
+  /* 4. Rose petals fall over the page: the span falls, the petal inside sways and turns */
+  .petals { display: block; position: fixed; inset: 0; z-index: 4; overflow: clip; pointer-events: none; }
+  .petals span { position: absolute; left: var(--x); top: 0; animation: fall var(--t) linear var(--d) infinite; }
+  .petals i { display: block; width: var(--s); aspect-ratio: 48 / 52; background: url(/petal-deep.svg) center / contain no-repeat; opacity: .88; animation: sway var(--r) ease-in-out infinite alternate; }
+  .petals .soft { background-image: url(/petal-soft.svg); }
+  @media (max-width: 760px) { .petals span:nth-child(n + 10) { display: none; } .petals i { width: calc(var(--s) * .8); } }
+  @keyframes fall { from { transform: translateY(-60px); } to { transform: translateY(calc(100vh + 60px)); } }
+  @keyframes sway {
+    from { transform: translateX(calc(var(--w) * -.5)) rotate(-50deg) rotateY(-20deg); }
+    to { transform: translateX(calc(var(--w) * .5)) rotate(75deg) rotateY(55deg); }
   }
 
   /* 5. The logo's ribbon draws itself in */
@@ -167,4 +166,4 @@ footer small { font-size: 14px; }
   .logo mask .leaf { animation: draw .7s 1.3s ease-out backwards; }
   @keyframes draw { from { stroke-dashoffset: 1.4; } }
 }
-@media print { .wait { opacity: 1; translate: none; } .float, .toast { display: none; } }
+@media print { .wait { opacity: 1; translate: none; } .float, .toast, .petals { display: none; } }

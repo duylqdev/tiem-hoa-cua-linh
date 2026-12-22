@@ -1,10 +1,14 @@
 ---
-// start (across), size, seconds to fall, delay, sideways drift, colour
+// Rose petals falling over the page.
+// start (across %), size, seconds to fall, delay, sideways sway, seconds per sway. Phones show the first 9.
 const petals = [
-  [6, 24, 17, -3, 90, '#ef5f8d'], [21, 18, 21, -14, -60, '#e03a70'], [37, 18, 19, -8, 70, '#f27fa3'], [52, 17, 23, -19, -80, '#f79ab6'],
-  [66, 24, 18, -12, 60, '#f0588a'], [80, 19, 22, -5, -70, '#ef5f8d'], [93, 18, 20, -16, -90, '#f27fa3'],
+  [8, 34, 13, -2, 60, 3.4], [84, 38, 14, -9, 70, 3.8], [47, 26, 16, -5, 50, 3.1], [68, 32, 12, -11, 55, 3.6], [27, 30, 15, -8, 65, 4],
+  [95, 26, 17, -14, 45, 3.2], [58, 36, 14, -1, 60, 4.1], [17, 24, 18, -13, 50, 3.3], [76, 28, 16, -4, 70, 3.7],
+  [38, 34, 13, -10, 55, 3.5], [3, 28, 17, -7, 45, 3.9], [89, 32, 15, -12, 60, 3.4], [52, 24, 18, -16, 50, 3], [32, 38, 14, -3, 70, 4.2],
 ];
 ---
 <div class="petals" aria-hidden="true">
-  {petals.map(([x, s, t, d, w, c]) => <i style={`--x:${x}%;--s:${s}px;--t:${t}s;--d:${d}s;--w:${w}px;--c:${c}`} />)}
+  {petals.map(([x, s, t, d, w, r], i) => (
+    <span style={`--x:${x}%;--s:${s}px;--t:${t}s;--d:${d}s;--w:${w}px;--r:${r}s`}><i class={i % 3 === 1 ? 'soft' : undefined} /></span>
+  ))}
 </div>

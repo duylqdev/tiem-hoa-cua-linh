@@ -7,6 +7,7 @@ import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import site from '../data/site.json';
 import Ask from '../components/Ask.astro';
+import Petals from '../components/Petals.astro';
 import LogoIntro from '../components/LogoIntro.astro';
 interface Props { title?: string; description?: string; image?: ImageMetadata; flower?: string }
 const { title, description = site.intro, image, flower } = Astro.props;
@@ -46,6 +47,7 @@ const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.headli
       </div>
       <small>{site.name}<br />{site.address}</small>
     </footer>
+    <Petals />
     <Ask flower={flower} float />
     <p class="toast" role="status"></p>
     <script>

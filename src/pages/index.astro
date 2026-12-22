@@ -4,7 +4,6 @@ import hero from '../assets/hero.jpg';
 import Base from '../layouts/Base.astro';
 import Honeycomb from '../components/Honeycomb.astro';
 import Chips from '../components/Chips.astro';
-import Petals from '../components/Petals.astro';
 import Gallery from '../components/Gallery.astro';
 import site from '../data/site.json';
 import { getPosts } from '../data/posts';
@@ -15,7 +14,6 @@ const featured = [...posts.filter((p) => p.data.featured), ...posts.filter((p) =
 <Base image={posts[0]?.data.cover}>
   <section class="hero band">
     <Image class="backdrop" src={hero} alt="" widths={[800, 1300, 1920]} sizes="(max-width: 760px) 250vw, 100vw" loading="eager" fetchpriority="high" />
-    <Petals />
     <div>
       <h1>{site.headline}</h1>
       <p>{site.intro}</p>
