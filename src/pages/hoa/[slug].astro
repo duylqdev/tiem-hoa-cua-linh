@@ -20,7 +20,7 @@ const { title, date, category, cover, photos, video, summary } = post.data;
 const others = site.contacts.filter((c) => !c.url.includes('zalo.me'));
 const { Content } = await render(post);
 ---
-<Base title={title} description={summary} image={cover} flower={title}>
+<Base title={title} description={summary} image={`/share/${post.id}.jpg`} flower={title}>
   <article class="post band">
     <div class="media">
       {[cover, ...photos].map((src, i) => (

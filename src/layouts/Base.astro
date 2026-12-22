@@ -3,15 +3,12 @@ import '@fontsource/yeseva-one/400.css';
 import '@fontsource/be-vietnam-pro/400.css';
 import '@fontsource/be-vietnam-pro/600.css';
 import '../styles/global.css';
-import { getImage } from "astro:assets";
-import type { ImageMetadata } from "astro";
 import site from '../data/site.json';
 import Ask from '../components/Ask.astro';
 import Petals from '../components/Petals.astro';
 import LogoIntro from '../components/LogoIntro.astro';
-interface Props { title?: string; description?: string; image?: ImageMetadata; flower?: string }
-const { title, description = site.intro, image, flower } = Astro.props;
-const share = image && (await getImage({ src: image, width: 1000, format: "jpg" })).src;
+interface Props { title?: string; description?: string; image?: string; flower?: string }
+const { title, description = site.intro, image = '/share.jpg', flower } = Astro.props;
 const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.headline}`;
 ---
 <!doctype html>
@@ -25,7 +22,15 @@ const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.headli
     <meta name="theme-color" content="#fff0f3" />
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
-    {share && <meta property="og:image" content={new URL(share, Astro.site)} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script is:inline src="/motion.js" />
     {flower && <link rel="expect" href="#photo" blocking="render" />}
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />

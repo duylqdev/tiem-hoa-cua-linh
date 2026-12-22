@@ -11,7 +11,7 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
 const posts = await getPosts();
 const featured = [...posts.filter((p) => p.data.featured), ...posts.filter((p) => !p.data.featured)];
 ---
-<Base image={posts[0]?.data.cover}>
+<Base>
   <section class="hero band">
     <Image class="backdrop" src={hero} alt="" widths={[800, 1300, 1920]} sizes="(max-width: 760px) 250vw, 100vw" loading="eager" fetchpriority="high" />
     <div>
