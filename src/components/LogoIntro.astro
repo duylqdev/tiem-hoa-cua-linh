@@ -1,0 +1,11 @@
+{/* Draws the ribbon into the logo once; only added to the page while the opening plays. */}
+<template id="logo-intro">
+  <svg viewBox="0 0 480 394" aria-hidden="true">
+    <mask id="ribbon"><path pathLength="1" d="M50 321C58 236 105 205 156 182C218 156 275 112 281 32" /><path class="leaf" pathLength="1" d="M142 210C141 169 120 118 75 82" /></mask>
+    <image href="/logo-stem.png" width="480" height="394" />
+    <image href="/logo.png" width="480" height="394" mask="url(#ribbon)" />
+  </svg>
+</template>
+<script is:inline>
+  if (document.documentElement.classList.contains('intro')) document.querySelector('.logo').prepend(document.getElementById('logo-intro').content.cloneNode(true));
+</script>

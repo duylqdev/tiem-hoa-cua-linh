@@ -1,0 +1,14 @@
+---
+// A Zalo button. With `flower` set it also copies the flower's name and link, ready to paste.
+import site from '../data/site.json';
+interface Props { flower?: string; float?: boolean }
+const { flower, float } = Astro.props;
+const zalo = site.contacts.find((c) => c.url.includes('zalo.me'));
+const text = flower && `Chào tiệm, mình muốn hỏi mẫu "${flower}": ${new URL(Astro.url.pathname, Astro.site)}`;
+---
+{zalo && (
+  <a class:list={['btn', 'ask', { float }]} href={zalo.url} target="_blank" rel="noopener" data-copy={text}>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.8 2 11.5c0 2.6 1.4 4.9 3.6 6.5-.1 1-.5 2.1-1.4 3 1.8-.1 3.4-.8 4.6-1.7 1 .3 2.1.4 3.2.4 5.5 0 10-3.8 10-8.2S17.5 3 12 3Z" /></svg>
+    {flower ? (float ? 'Hỏi mẫu này' : 'Hỏi mẫu này qua Zalo') : 'Nhắn Zalo'}
+  </a>
+)}

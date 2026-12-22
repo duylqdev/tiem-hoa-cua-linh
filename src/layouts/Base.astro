@@ -6,8 +6,10 @@ import '../styles/global.css';
 import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import site from '../data/site.json';
-interface Props { title?: string; description?: string; image?: ImageMetadata }
-const { title, description = site.intro, image } = Astro.props;
+import Ask from '../components/Ask.astro';
+import LogoIntro from '../components/LogoIntro.astro';
+interface Props { title?: string; description?: string; image?: ImageMetadata; flower?: string }
+const { title, description = site.intro, image, flower } = Astro.props;
 const share = image && (await getImage({ src: image, width: 1000, format: "jpg" })).src;
 const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.headline}`;
 ---
@@ -23,6 +25,8 @@ const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.headli
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
     {share && <meta property="og:image" content={new URL(share, Astro.site)} />}
+    <script is:inline src="/motion.js" />
+    {flower && <link rel="expect" href="#photo" blocking="render" />}
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
@@ -30,6 +34,7 @@ const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.headli
     <a class="skip" href="#main">Đến nội dung chính</a>
     <header class="top band">
       <a class="logo" href="/"><img src="/logo.png" alt="" width="480" height="394" />{site.name}</a>
+      <LogoIntro />
       <nav aria-label="Menu chính"><a href="/#flowers">Mẫu hoa</a><a href="/#about">Giới thiệu</a><a href="#contact">Liên hệ</a></nav>
     </header>
     <main id="main"><slot /></main>
@@ -41,5 +46,52 @@ const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.headli
       </div>
       <small>{site.name}<br />{site.address}</small>
     </footer>
+    <Ask flower={flower} float />
+    <p class="toast" role="status"></p>
+    <script>
+      // "Hỏi mẫu này": copy the flower's name and link while Zalo opens.
+      const toast = document.querySelector<HTMLElement>('.toast')!;
+      const byHand = (text: string) => {
+        const box = Object.assign(document.createElement('textarea'), { value: text });
+        document.body.append(box); box.select();
+        const ok = document.execCommand('copy'); box.remove();
+        return ok;
+      };
+      document.querySelectorAll<HTMLElement>('[data-copy]').forEach((a) => a.addEventListener('click', async () => {
+        const text = a.dataset.copy!;
+        const ok = byHand(text) || await navigator.clipboard?.writeText(text).then(() => true, () => false);
+        if (!ok) return;
+        toast.textContent = 'Đã chép tên mẫu hoa. Dán vào tin nhắn Zalo nhé!';
+        toast.classList.add('on');
+        setTimeout(() => toast.classList.remove('on'), 6000);
+      }));
+
+      // The phone button steps aside when the contact buttons themselves are on screen.
+      const float = document.querySelector('.float');
+      const near = new Set<Element>();
+      const watch = new IntersectionObserver((es) => {
+        for (const e of es) e.isIntersecting ? near.add(e.target) : near.delete(e.target);
+        float?.classList.toggle('away', near.size > 0);
+      });
+      document.querySelectorAll('#contact .actions, .words .actions').forEach((el) => watch.observe(el));
+
+      // Things further down the page rise in gently as they are scrolled to.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const rise = new IntersectionObserver((es) => {
+          es.filter((e) => e.isIntersecting).forEach(({ target }, i) => {
+            const el = target as HTMLElement;
+            rise.unobserve(el);
+            el.style.transitionDelay = `${Math.min(i, 5) * 80}ms`;
+            el.classList.replace('wait', 'rise');
+            setTimeout(() => { el.classList.remove('rise'); el.style.transitionDelay = ''; }, 1500);
+          });
+        }, { rootMargin: '0px 0px -6% 0px' });
+        document.querySelectorAll('.mosaic li, .about > *, .visit > *').forEach((el) => {
+          if (el.getBoundingClientRect().top < innerHeight) return;
+          el.classList.add('wait');
+          rise.observe(el);
+        });
+      }
+    </script>
   </body>
 </html>

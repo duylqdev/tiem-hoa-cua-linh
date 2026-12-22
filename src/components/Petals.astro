@@ -1,0 +1,10 @@
+---
+// start (across), size, seconds to fall, delay, sideways drift, colour
+const petals = [
+  [6, 24, 17, -3, 90, '#ef5f8d'], [21, 18, 21, -14, -60, '#e03a70'], [37, 18, 19, -8, 70, '#f27fa3'], [52, 17, 23, -19, -80, '#f79ab6'],
+  [66, 24, 18, -12, 60, '#f0588a'], [80, 19, 22, -5, -70, '#ef5f8d'], [93, 18, 20, -16, -90, '#f27fa3'],
+];
+---
+<div class="petals" aria-hidden="true">
+  {petals.map(([x, s, t, d, w, c]) => <i style={`--x:${x}%;--s:${s}px;--t:${t}s;--d:${d}s;--w:${w}px;--c:${c}`} />)}
+</div>

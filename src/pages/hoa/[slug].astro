@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import Ask from '../../components/Ask.astro';
 import Gallery from '../../components/Gallery.astro';
 import site from '../../data/site.json';
 import { getPosts, categoryName } from '../../data/posts';
@@ -16,13 +17,14 @@ export async function getStaticPaths() {
 }
 const { post, more } = Astro.props;
 const { title, date, category, cover, photos, video, summary } = post.data;
+const others = site.contacts.filter((c) => !c.url.includes('zalo.me'));
 const { Content } = await render(post);
 ---
-<Base title={title} description={summary} image={cover}>
+<Base title={title} description={summary} image={cover} flower={title}>
   <article class="post band">
     <div class="media">
       {[cover, ...photos].map((src, i) => (
-        <div class="zoom"><Image src={src} alt={i ? `${title}, ảnh ${i + 1}` : title} widths={[500, 900, 1400]} sizes="(max-width: 860px) 100vw, 60vw" loading={i ? 'lazy' : 'eager'} /></div>
+        <div class="zoom" id={i ? undefined : 'photo'}><Image src={src} alt={i ? `${title}, ảnh ${i + 1}` : title} widths={[500, 900, 1400]} sizes="(max-width: 860px) 100vw, 60vw" loading={i ? 'lazy' : 'eager'} /></div>
       ))}
       {video && <video src={video} controls playsinline preload="metadata" aria-label={`Video ${title}`} />}
     </div>
@@ -32,7 +34,8 @@ const { Content } = await render(post);
       <time datetime={date.toLocaleDateString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' })}>{date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' })}</time>
       <p class="lead">{summary}</p>
       <Content />
-      <p class="actions">{site.contacts.map((c) => <a class="btn" href={c.url} target={c.url.startsWith('http') ? '_blank' : undefined} rel="noopener">{c.label}</a>)}</p>
+      <p class="actions"><Ask flower={title} />{others.map((c) => <a class="btn" href={c.url} target={c.url.startsWith('http') ? '_blank' : undefined} rel="noopener">{c.label}</a>)}</p>
+      <p class="hint">Tên và link mẫu hoa được chép sẵn, bạn chỉ cần dán vào Zalo rồi gửi.</p>
     </div>
   </article>
   {more.length > 0 && <section class="band"><h2>Các mẫu khác</h2><Gallery posts={more} /></section>}
