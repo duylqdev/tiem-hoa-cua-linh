@@ -3,9 +3,9 @@ backend:
   name: github
   repo: duylqdev/tiem-hoa-cua-linh
   branch: main
-  # Turn these two on for password sign-in (GO-LIVE.md, step 3):
-  # auth_type: additions
-  # base_url: https://YOUR-WORKER.workers.dev
+  # Password sign-in, run by your own Cloudflare Worker
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.duylq-dev.workers.dev
 
 app_title: Quản lý tiệm hoa
 logo:
