@@ -17,6 +17,7 @@ const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.headli
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <title>{full}</title>
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#fff0f3" />
     <meta property="og:title" content={full} />
