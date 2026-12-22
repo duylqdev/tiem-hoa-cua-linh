@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "name": "Bó hoa len",
+      "slug": "bo-hoa-len"
+    },
+    {
+      "name": "Bạn nhỏ đáng yêu",
+      "slug": "ban-nho-dang-yeu"
+    },
+    {
+      "name": "Hoa kẽm nhung",
+      "slug": "hoa-kem-nhung"
+    },
+    {
+      "name": "Hoa hồng",
+      "slug": "hoa-hong"
+    },
+    {
+      "name": "Giỏ và túi hoa",
+      "slug": "gio-va-tui-hoa"
+    }
+  ]
+}

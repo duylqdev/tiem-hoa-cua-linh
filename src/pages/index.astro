@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Honeycomb from '../components/Honeycomb.astro';
+import Chips from '../components/Chips.astro';
+import Gallery from '../components/Gallery.astro';
+import site from '../data/site.json';
+import { getPosts } from '../data/posts';
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.address)}`;
+const posts = await getPosts();
+const featured = [...posts.filter((p) => p.data.featured), ...posts.filter((p) => !p.data.featured)];
+---
+<Base image={posts[0]?.data.cover}>
+  <section class="hero band">
+    <div>
+      <h1>{site.headline}</h1>
+      <p>{site.intro}</p>
+      <a class="btn" href="#flowers">Xem các mẫu hoa</a>
+    </div>
+    <Honeycomb posts={featured} />
+  </section>
+  <section class="band" id="flowers">
+    <h2>Hoa mới làm</h2>
+    <Chips />
+    <Gallery posts={posts} />
+  </section>
+  <section class="about band" id="about">
+    <h2>{site.aboutTitle}</h2>
+    <p>{site.about}</p>
+  </section>
+  <section class="visit band" id="visit">
+    <div>
+      <h2>Ghé thăm tiệm</h2>
+      <address>{site.address}</address>
+      <a class="btn" href={directions} target="_blank" rel="noopener">Chỉ đường</a>
+    </div>
+    {site.mapUrl && <iframe src={site.mapUrl} title={`Bản đồ: ${site.address}`} loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>}
+  </section>
+</Base>

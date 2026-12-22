@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import { mosaic } from './mosaic';
+import type { Post } from '../data/posts';
+interface Props { posts: Post[]; seed?: number }
+const { posts, seed } = Astro.props;
+const [m, t, d] = ([2, 3, 4] as const).map((c) => mosaic(posts.length, c, seed));
+---
+<ul class="mosaic">
+  {posts.map(({ id, data }, i) => (
+    <li style={`--m:${m[i]};--t:${t[i]};--d:${d[i]}`}>
+      <a href={`/hoa/${id}/`}>
+        <Image src={data.cover} alt="" widths={[400, 800, 1200]} style={`object-position:${data.focus}`} sizes="(max-width: 640px) 100vw, 50vw" />
+        {data.video && <video src={data.video} muted loop playsinline preload="none" aria-hidden="true" />}
+        {data.video && <span class="badge">Video</span>}
+        <span class="name">{data.title}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+<script>
+  // Tiles with a video play silently while they are on screen.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        const v = target as HTMLVideoElement;
+        if (isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      }
+    }, { threshold: 0.4 });
+    document.querySelectorAll<HTMLVideoElement>('.mosaic video').forEach((v) => {
+      v.addEventListener('playing', () => v.classList.add('on'), { once: true });
+      seen.observe(v);
+    });
+  }
+</script>

@@ -1,0 +1,44 @@
+---
+import '@fontsource/yeseva-one/400.css';
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '../styles/global.css';
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import site from '../data/site.json';
+interface Props { title?: string; description?: string; image?: ImageMetadata }
+const { title, description = site.intro, image } = Astro.props;
+const share = image && (await getImage({ src: image, width: 1000, format: "jpg" })).src;
+const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.headline}`;
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fff0f3" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    {share && <meta property="og:image" content={new URL(share, Astro.site)} />}
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Đến nội dung chính</a>
+    <header class="top band">
+      <a class="logo" href="/"><img src="/logo.png" alt="" width="480" height="394" />{site.name}</a>
+      <nav aria-label="Menu chính"><a href="/#flowers">Mẫu hoa</a><a href="/#about">Giới thiệu</a><a href="#contact">Liên hệ</a></nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="band" id="contact">
+      <div>
+        <h2>{site.askTitle}</h2>
+        <p>{site.ask}</p>
+        <p class="actions">{site.contacts.map((c) => <a class="btn" href={c.url} target={c.url.startsWith('http') ? '_blank' : undefined} rel="noopener">{c.label}</a>)}</p>
+      </div>
+      <small>{site.name}<br />{site.address}</small>
+    </footer>
+  </body>
+</html>

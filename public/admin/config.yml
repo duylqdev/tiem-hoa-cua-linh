@@ -1,0 +1,160 @@
+# What your wife sees at /admin/. Guide: https://sveltiacms.app/docs
+backend:
+  name: github
+  repo: duylqdev/tiem-hoa-cua-linh
+  branch: main
+  # Turn these two on for password sign-in (GO-LIVE.md, step 3):
+  # auth_type: additions
+  # base_url: https://YOUR-WORKER.workers.dev
+
+app_title: Quản lý tiệm hoa
+logo:
+  src: /logo-mark.png
+site_url: https://example.com
+
+media_folder: /src/assets/uploads
+public_folder: /src/assets/uploads
+media_libraries:
+  all:
+    max_file_size: 25000000 # hosts refuse single files over 25 MB
+    filename_template: '{{year}}{{month}}{{day}}-{{uuid_short}}'
+    transformations:
+      raster_image: { format: webp, quality: 85, width: 2000, height: 2000 } # also removes GPS location
+
+# Page addresses from Vietnamese titles: "Bó hoa đỏ" -> bo-hoa-do
+slug:
+  encoding: ascii
+  clean_accents: true
+output:
+  omit_empty_optional_fields: true
+editor:
+  preview: false
+
+collections:
+  - name: posts
+    label: Mẫu hoa
+    label_singular: mẫu hoa
+    folder: /src/content/posts
+    media_folder: /src/assets/uploads
+    public_folder: ../../assets/uploads # as seen from a post file
+    create: true
+    slug: '{{title}}'
+    preview_path: /hoa/{{slug}}/
+    summary: '{{title}}'
+    thumbnail: cover
+    sortable_fields:
+      fields: [date, title]
+      default: { field: date, direction: descending }
+    view_groups:
+      - { label: Danh mục, field: category }
+    fields:
+      - { name: title, label: Tên mẫu hoa, hint: 'Ví dụ: Bó hoa ly xanh' }
+      - name: cover
+        label: Ảnh chính
+        widget: image
+        choose_url: false
+      - name: focus
+        label: Khi ảnh bị cắt bớt, giữ lại phần nào?
+        hint: Chọn chỗ có bông hoa đẹp nhất
+        widget: select
+        default: 50% 35%
+        options:
+          - { label: Trên cùng, value: 50% 15% }
+          - { label: Phía trên, value: 50% 35% }
+          - { label: Chính giữa, value: 50% 50% }
+          - { label: Phía dưới, value: 50% 65% }
+          - { label: Dưới cùng, value: 50% 85% }
+      - name: category
+        label: Danh mục
+        widget: relation
+        collection: settings
+        file: categories
+        value_field: items.*.slug
+        display_fields: [items.*.name]
+      - name: summary
+        label: Mô tả ngắn
+        widget: text
+        hint: Một câu ngắn hiện dưới tên hoa
+      - name: photos
+        label: Thêm ảnh khác
+        widget: image
+        multiple: true
+        required: false
+        choose_url: false
+      - name: video
+        label: Video
+        widget: file
+        required: false
+        choose_url: false
+        accept: video/mp4,video/quicktime,video/webm
+        media_folder: /public/videos
+        public_folder: /videos
+        hint: Video ngắn, dưới 25 MB (khoảng 10–20 giây)
+      - name: body
+        label: Câu chuyện về bó hoa
+        widget: markdown
+        required: false
+        buttons: [bold, italic, link, bulleted-list]
+        editor_components: []
+        modes: [rich_text]
+      - name: featured
+        label: Hiện ở tổ ong đầu trang
+        widget: boolean
+        default: false
+        required: false
+        hint: 7 mẫu mới nhất được bật sẽ hiện ở đầu trang chủ
+      - name: date
+        label: Ngày đăng
+        widget: datetime
+        default: '{{now}}'
+        input_timezone: Asia/Ho_Chi_Minh
+        date_format: true
+        time_format: true
+
+  - name: settings
+    label: Cài đặt trang
+    files:
+      - name: site
+        label: Thông tin tiệm
+        file: /src/data/site.json
+        fields:
+          - { name: name, label: Tên tiệm }
+          - { name: headline, label: Dòng chữ lớn đầu trang }
+          - { name: intro, label: Lời giới thiệu đầu trang, widget: text }
+          - { name: aboutTitle, label: Tiêu đề phần giới thiệu }
+          - { name: about, label: Nội dung phần giới thiệu, widget: text }
+          - { name: address, label: Địa chỉ tiệm }
+          - name: mapUrl
+            label: Bản đồ Google
+            required: false
+            hint: 'Google Maps > Chia sẻ > Nhúng bản đồ, rồi chỉ dán phần đường dẫn trong src="..."'
+            pattern: ['^https://www\.google\.com/maps/embed\?\S+$', 'Phải bắt đầu bằng https://www.google.com/maps/embed?']
+          - { name: askTitle, label: Tiêu đề phần liên hệ }
+          - { name: ask, label: Lời nhắn phần liên hệ, widget: text }
+          - name: contacts
+            label: Nút liên hệ
+            label_singular: nút
+            widget: list
+            summary: '{{label}}'
+            fields:
+              - { name: label, label: Chữ trên nút }
+              - name: url
+                label: Đường dẫn
+                hint: 'Zalo: https://zalo.me/số điện thoại. Gọi điện: tel:+84...'
+                pattern: ['^(https://|tel:|mailto:)\S+$', 'Phải bắt đầu bằng https://, tel: hoặc mailto:']
+      - name: categories
+        label: Danh mục hoa
+        file: /src/data/categories.json
+        fields:
+          - name: items
+            label: Danh mục
+            label_singular: danh mục
+            widget: list
+            summary: '{{name}}'
+            min: 1
+            fields:
+              - { name: name, label: Tên danh mục }
+              - name: slug
+                label: Mã trên đường dẫn
+                hint: Chữ thường không dấu, nối bằng gạch ngang. Đừng đổi mã của danh mục đang dùng.
+                pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Chỉ dùng chữ thường không dấu, số và dấu gạch ngang']

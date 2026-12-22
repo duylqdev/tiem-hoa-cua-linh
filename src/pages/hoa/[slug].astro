@@ -1,0 +1,39 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import site from '../../data/site.json';
+import { getPosts, categoryName } from '../../data/posts';
+export async function getStaticPaths() {
+  const all = await getPosts();
+  return all.map((post) => {
+    const others = all.filter((p) => p.id !== post.id);
+    const same = others.filter((p) => p.data.category === post.data.category);
+    const more = [...same, ...others.filter((p) => !same.includes(p))].slice(0, 4);
+    return { params: { slug: post.id }, props: { post, more } };
+  });
+}
+const { post, more } = Astro.props;
+const { title, date, category, cover, photos, video, summary } = post.data;
+const { Content } = await render(post);
+---
+<Base title={title} description={summary} image={cover}>
+  <article class="post band">
+    <div class="media">
+      {[cover, ...photos].map((src, i) => (
+        <div class="zoom"><Image src={src} alt={i ? `${title}, ảnh ${i + 1}` : title} widths={[500, 900, 1400]} sizes="(max-width: 860px) 100vw, 60vw" loading={i ? 'lazy' : 'eager'} /></div>
+      ))}
+      {video && <video src={video} controls playsinline preload="metadata" aria-label={`Video ${title}`} />}
+    </div>
+    <div class="words">
+      {categoryName(category) && <a class="cat" href={`/danh-muc/${category}/`}>{categoryName(category)}</a>}
+      <h1>{title}</h1>
+      <time datetime={date.toLocaleDateString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' })}>{date.toLocaleDateString('vi-VN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh' })}</time>
+      <p class="lead">{summary}</p>
+      <Content />
+      <p class="actions">{site.contacts.map((c) => <a class="btn" href={c.url} target={c.url.startsWith('http') ? '_blank' : undefined} rel="noopener">{c.label}</a>)}</p>
+    </div>
+  </article>
+  {more.length > 0 && <section class="band"><h2>Các mẫu khác</h2><Gallery posts={more} /></section>}
+</Base>

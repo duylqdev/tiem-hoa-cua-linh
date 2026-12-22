@@ -1,0 +1,25 @@
+{
+  "name": "Tiệm hoa của Linh",
+  "headline": "Hoa handmade không bao giờ tàn",
+  "intro": "Bó hoa len, chậu hoa kẽm nhung và giỏ hoa hồng, tất cả đều được làm thủ công.",
+  "aboutTitle": "Làm bằng tay, tỉ mỉ từng cánh hoa",
+  "about": "Mỗi cánh hoa ở đây đều được móc, uốn hoặc kết bằng tay nên không có hai bó hoa nào giống hệt nhau. Trang này là cuốn nhật ký nhỏ về những bó hoa tiệm vừa hoàn thành.",
+  "askTitle": "Bạn thích mẫu nào?",
+  "ask": "Hãy nhắn cho tiệm tên mẫu hoa bạn thích, mình sẽ tư vấn thêm về màu sắc, kích thước và thời gian làm nhé.",
+  "address": "141 Xuân Thủy, Cầu Giấy, Hà Nội",
+  "mapUrl": "https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3133.7845832492567!2d105.78451204540343!3d21.036291809846286!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2s!4v1797946774286!5m2!1sen!2s",
+  "contacts": [
+    {
+      "label": "Nhắn Zalo cho tiệm",
+      "url": "https://zalo.me/0336848823"
+    },
+    {
+      "label": "Gọi 0336 848 823",
+      "url": "tel:+84336848823"
+    },
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/honglinh270397"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+---
+import { categories, getPosts } from '../data/posts';
+const { current } = Astro.props as { current?: string };
+const used = new Set((await getPosts()).map((p) => p.data.category));
+const links = [{ slug: '', name: 'Tất cả' }, ...categories.filter((c) => used.has(c.slug))];
+---
+<nav class="chips" aria-label="Danh mục">
+  {links.map(({ slug, name }) => (
+    <a href={slug ? `/danh-muc/${slug}/` : '/#flowers'} aria-current={(current ?? '') === slug ? 'page' : undefined}>{name}</a>
+  ))}
+</nav>
