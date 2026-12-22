@@ -112,9 +112,6 @@ footer small { font-size: 14px; }
   .mosaic a { transition: scale .3s; }
   :is(.mosaic a, a.hex, .btn, .chips a):active { scale: .97; }
 }
-/* The hover zoom is small and only follows the mouse, so it stays on here. */
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
 /* Zalo buttons */
 .ask { gap: 8px; }
 .float { display: none; }
@@ -129,7 +126,8 @@ footer small { font-size: 14px; }
 /* Animations. Controlled by public/motion.js and the script in Base.astro. */
 .petals { display: none; }
 .logo svg { display: none; }
-@media (prefers-reduced-motion: no-preference) {
+/* Shown on every device, by the owner's choice, whatever its reduced motion setting */
+@media screen {
   /* 1. Honeycomb opens from its centre like a flower */
   .intro a.hex { animation: bloom 1.1s cubic-bezier(.2, .9, .3, 1.08) calc(var(--i) * 110ms) backwards; }
   .intro span.hex { animation: fade 1s 1s backwards; }

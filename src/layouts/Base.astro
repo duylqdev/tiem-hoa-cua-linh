@@ -83,7 +83,7 @@ const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.headli
       document.querySelectorAll('#contact .actions, .words .actions').forEach((el) => watch.observe(el));
 
       // Things further down the page rise in gently as they are scrolled to.
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      {
         const rise = new IntersectionObserver((es) => {
           es.filter((e) => e.isIntersecting).forEach(({ target }, i) => {
             const el = target as HTMLElement;

@@ -1,8 +1,6 @@
-// Runs before the page is drawn, so nothing flashes. Everything here is skipped
-// when the visitor's device asks for less motion.
+// Runs before the page is drawn, so nothing flashes. The owner wants every
+// visitor to see the effects, so the device's reduced motion setting is not checked.
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
   // The opening animations play when someone arrives or reloads, not when moving between pages.
   const nav = performance.getEntriesByType('navigation')[0]?.type;
   const inside = document.referrer.startsWith(location.origin + '/');

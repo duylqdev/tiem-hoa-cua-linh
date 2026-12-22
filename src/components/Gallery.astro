@@ -20,7 +20,7 @@ const [m, t, d] = ([2, 3, 4] as const).map((c) => mosaic(posts.length, c, seed))
 </ul>
 <script>
   // Tiles with a video play silently while they are on screen.
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  {
     const seen = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
         const v = target as HTMLVideoElement;
