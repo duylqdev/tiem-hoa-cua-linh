@@ -1,0 +1,16 @@
+/* Valentine theme (14/02): candy pink and hot pink, with a teddy, heart balloons and lovebirds */
+.theme-valentine {
+  --blush: #ffc3d6; --petal: #ff9fbd; --rose: #ffd9e4; --ruby: #a01043; --wine: #5c0f33; /* the site's own names, re-coloured */
+  --btn: #d42865; --btn-text: #fff; --btn-hover: #b01a50; --chip: #ffe0ea; --chip-hover: #fff;
+  --bar: #d92e69; --bar-text: #fff; --plaque: #fff7f9; --trim: #ff9fbd;
+  --hero: #ffb1ca; --fade: #ffc3d6f5 24%, #ffb4cccc 46%, #ff8fb470 70%; --fade-phone: #ffc3d6f5 34%, #ffb4ccc4 54%, #ff8fb480 72%;
+  --card: #d42865; --card-title: #fff; --window: #fff1f5, #ff8fb1;
+  --foot: #b01a50; --foot-text: #fff; --foot-btn: #ffe3ec; --foot-btn-text: #8c1040;
+  --edge: url(/themes/valentine/edge.svg); --edge-about: url(/themes/valentine/edge-about.svg); --edge-footer: url(/themes/valentine/edge-footer.svg);
+  --wire: url(/themes/valentine/string.svg); --pendant: url(/themes/valentine/heart.svg);
+  --branch: url(/themes/valentine/branch.svg); --hex: url(/themes/valentine/hex.svg); --hang-left: url(/themes/valentine/heart.svg); --hang-right: url(/themes/valentine/letter.svg);
+  --guest: url(/themes/valentine/guest.svg); --guest-move: url(/themes/valentine/guest-move.svg); --guest-pivot: 50% 28%; --guest-motion: beat 1.3s ease-in-out infinite;
+  --left: url(/themes/valentine/left.svg); --left-move: url(/themes/valentine/left-move.svg); --left-pivot: 50% 71%; --left-motion: beat 1.3s ease-in-out infinite;
+  --right: url(/themes/valentine/right.svg); --right-move: url(/themes/valentine/right-move.svg); --right-pivot: 50% 75%; --right-motion: drift 3.2s ease-in-out infinite alternate;
+}
+@keyframes drift { from { rotate: -3.5deg; } to { rotate: 3.5deg; } }

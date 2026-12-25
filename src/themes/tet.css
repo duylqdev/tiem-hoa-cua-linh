@@ -1,89 +1,14 @@
-/* Tết theme: warm cream and gold with lucky red, đào and mai. Chosen in the admin page under "Giao diện (theme)".
-   Its pictures come from scripts/draw-themes.mjs */
+/* Tết theme: warm cream and gold with lucky red, đào and mai, and the goat of Đinh Mùi 2027 */
 .theme-tet {
-  --k: 1;
-  --lucky: #cf2030;
-  --gold: #ffd77a;
-  --cream: #fff6e2;
-  /* the site's own names, re-coloured */
-  --blush: #fdf0d3;
-  --petal: #f9d98f;
-  --rose: #ffd77a;
-  --ruby: #b5121f;
-  --wine: #6b0f1a;
+  --blush: #fdf0d3; --petal: #f9d98f; --rose: #ffd77a; --ruby: #b5121f; --wine: #6b0f1a; /* the site's own names, re-coloured */
+  --btn: #cf2030; --btn-text: #fff; --btn-hover: #a51322; --chip: #f9dda0; --chip-hover: #f5cd78;
+  --bar: #cf2030; --bar-text: #fff6e2; --plaque: #fff6e2; --trim: #f6bd42;
+  --hero: #f9dda0; --fade: #fff3d6f5 24%, #ffeabfcc 46%, #ffdc9460 70%; --fade-phone: #fff3d6f5 34%, #ffeabfc4 54%, #ffdc9470 72%;
+  --card: #cf2030; --card-title: #ffd77a; --window: #ffe9b0, #f3b32f;
+  --foot: #8a0f1d; --foot-text: #fff6e2; --foot-btn: #ffd77a; --foot-btn-text: #6b0f1a;
+  --edge: url(/themes/tet/edge.svg); --edge-about: url(/themes/tet/edge-gold.svg); --edge-footer: url(/themes/tet/edge-footer.svg);
+  --wire: url(/themes/tet/string.svg); --pendant: url(/themes/tet/lantern.svg);
+  --branch: url(/themes/tet/branch.svg); --hex: url(/themes/tet/hex.svg); --hang-left: url(/themes/tet/lantern.svg); --hang-right: url(/themes/tet/lixi.svg);
+  --guest: url(/themes/tet/goat.svg); --guest-move: url(/themes/tet/arm.svg); --guest-pivot: 37% 55%; --guest-motion: beckon .8s ease-in-out infinite alternate;
+  --left: url(/themes/tet/dao.svg); --right: url(/themes/tet/mai.svg);
 }
-.theme-tet .btn { background: var(--lucky); color: #fff; }
-.theme-tet .btn:hover { background: #a51322; }
-.theme-tet .chips a { background: #f9dda0; }
-.theme-tet .chips a:hover { background: #f5cd78; }
-.theme-tet .chips a[aria-current] { background: var(--lucky); color: #fff; }
-
-/* Scalloped edges */
-.theme-tet :is(.top, .about, footer) { position: relative; }
-.theme-tet :is(.top, .about, footer)::after { content: ''; position: absolute; inset: 100% 0 auto; height: 16px; background: url(/themes/tet/edge.svg) 50% 0 / 36px 16px repeat-x; pointer-events: none; }
-.theme-tet .about::after { inset: auto 0 100%; background-image: url(/themes/tet/edge-gold.svg); scale: 1 -1; }
-.theme-tet footer.band::after { inset: auto 0 100%; background-image: url(/themes/tet/edge-footer.svg); scale: 1 -1; }
-.theme-tet .top { z-index: 3; background: var(--lucky); color: var(--cream); padding-block: 0 6px; }
-.theme-tet .top .logo { margin-left: -14px; padding: 6px 20px 6px 14px; border-radius: 0 0 22px 22px; background: var(--cream); box-shadow: 0 0 0 3px #f6bd42; }
-.theme-tet .hero { background: #f9dda0; padding-top: clamp(76px, 7vw, 100px); }
-.theme-tet main > .band:first-child:not(.hero) { padding-top: clamp(96px, 9vw, 116px); }
-.theme-tet .hero::before { background: linear-gradient(90deg, #fff3d6f5 24%, #ffeabfcc 46%, #ffdc9460 70%); }
-.theme-tet .about, .theme-tet footer { padding-top: clamp(56px, 6vw, 84px); }
-.theme-tet .about { margin-top: 16px; }
-.theme-tet footer { background: #8a0f1d; color: var(--cream); }
-.theme-tet footer .btn { background: var(--gold); color: var(--wine); }
-.theme-tet footer .btn:hover { background: #fff; }
-
-/* Small lanterns on a string under the header */
-.theme-tet .string { position: absolute; z-index: 1; inset: calc(100% + 6px) 0 auto; height: 72px; display: flex; justify-content: center; overflow: clip; pointer-events: none; }
-.theme-tet .string i { position: relative; flex: 0 0 120px; }
-.theme-tet .string i::before { content: ''; position: absolute; inset: 0 0 auto; height: 18px; background: url(/themes/tet/string.svg) 0 0 / 100% 100%; }
-.theme-tet .string i::after { content: ''; position: absolute; left: 45px; top: 13px; width: 30px; height: 39px; background: url(/themes/tet/lantern.svg) center / contain no-repeat; transform-origin: 50% 0; animation: swing 2.2s ease-in-out infinite alternate; }
-.theme-tet .string i:nth-child(even)::after { animation-delay: -1.1s; }
-.theme-tet .string i:nth-child(3n)::after { animation-delay: -1.7s; }
-@keyframes swing { from { rotate: -7deg; } to { rotate: 7deg; } }
-
-.theme-tet .hero .greeting { display: flex; flex-direction: column; gap: 2px; width: fit-content; max-width: 100%; margin-bottom: 22px; padding: 12px 24px 13px; border-radius: 16px; background: var(--lucky); box-shadow: inset 0 0 0 3px var(--lucky), inset 0 0 0 5px #f6bd42; color: #fff; font-size: 16px; }
-.greeting strong { font: 400 clamp(23px, 2.4vw, 30px)/1.25 'Yeseva One', Georgia, serif; color: var(--gold); }
-.greeting span:empty { display: none; }
-
-/* A blossom branch rests on top of every picture, with a lantern on its left and a lì xì on its right */
-.theme-tet .mosaic { gap: calc(var(--gap) + 18px); }
-.theme-tet .mosaic li, .theme-tet .shot { position: relative; }
-.theme-tet .media { gap: 40px; }
-.theme-tet :is(.mosaic li, .shot)::after { content: ''; position: absolute; z-index: 1; inset: calc(-32px * var(--k)) -4px auto; height: calc(70px * var(--k)); background: url(/themes/tet/branch.svg) 0 0 / calc(900px * var(--k)) 100% no-repeat; pointer-events: none; }
-.theme-tet .mosaic li:nth-child(even)::after { transform: scaleX(-1); }
-.theme-tet :is(.mosaic li, .media .shot)::before, .theme-tet .hang { content: ''; position: absolute; z-index: 2; top: calc(-10px * var(--k)); left: calc(-9px * var(--k)); width: calc(46px * var(--k)); height: calc(60px * var(--k)); background: url(/themes/tet/lantern.svg) center / contain no-repeat; pointer-events: none; transform-origin: 50% 0; animation: swing 2.6s ease-in-out infinite alternate; }
-.theme-tet .hang { left: auto; right: calc(-9px * var(--k)); width: calc(43px * var(--k)); height: calc(56px * var(--k)); background-image: url(/themes/tet/lixi.svg); animation-delay: -1.3s; }
-.theme-tet .badge { top: 46px; }
-.theme-tet a.hex::after { content: ''; position: absolute; inset: -2.8% -3.2%; background: url(/themes/tet/lantern.svg) 50% 0 / 19% no-repeat, url(/themes/tet/hex.svg) center / 100% 100%; pointer-events: none; }
-.theme-tet a.hex:nth-of-type(even)::after { background: url(/themes/tet/lixi.svg) 50% 1% / 17% no-repeat, url(/themes/tet/hex.svg) center / 100% 100%; transform: scaleX(-1); }
-
-/* The goat waves a lì xì from the honeycomb and beside the contact buttons; the waving arm is its own picture, behind */
-.goat { aspect-ratio: 560 / 658; }
-.goat::before, .goat::after { content: ''; position: absolute; inset: 0; background: url(/themes/tet/goat.svg) center / 100% 100%; }
-.goat::before { background-image: url(/themes/tet/arm.svg); transform-origin: 37% 55%; animation: beckon .8s ease-in-out infinite alternate; }
-@keyframes beckon { from { rotate: -9deg; } to { rotate: 9deg; } }
-.theme-tet .window { display: block; }
-.theme-tet .window::before { background: radial-gradient(circle at 50% 40%, #ffe9b0, #f3b32f); }
-.theme-tet .window::after { background: url(/themes/tet/hex.svg) center / 100% 100%; }
-.window .goat { position: absolute; left: 19%; bottom: 13%; width: 62%; }
-.theme-tet footer .goat { position: absolute; right: max(20px, calc(50vw - 640px), 4vw); bottom: calc(clamp(32px, 5vw, 72px) + 56px); width: clamp(120px, 13vw, 170px); }
-
-.blossoms { position: fixed; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
-
-/* Wide screens: hoa đào in the empty space on the left, hoa mai on the right */
-@media (min-width: 1440px) {
-  .theme-tet .band { padding-inline: max(4vw, 50vw - 580px); }
-  .theme-tet .side { aspect-ratio: 280 / 378; filter: none; }
-  .dao, .mai { background: center / 100% 100%; }
-  .dao { left: calc((var(--room) - min(var(--room) - 26px, 300px)) / 2); background-image: url(/themes/tet/dao.svg); }
-  .mai { right: calc((var(--room) - min(var(--room) - 26px, 300px)) / 2); background-image: url(/themes/tet/mai.svg); }
-  .theme-tet footer .goat { right: max(4vw, 50vw - 580px); }
-}
-@media (max-width: 760px) {
-  .theme-tet { --k: .8; }
-  .theme-tet footer .goat { bottom: 84px; }
-  .theme-tet .hero::before { background: linear-gradient(#fff3d6f5 34%, #ffeabfc4 54%, #ffdc9470 72%); }
-}
-@media print { .blossoms { display: none; } }

@@ -127,10 +127,20 @@ collections:
               - { label: Hồng (mặc định), value: pink }
               - { label: Christmas theme, value: christmas }
               - { label: Tết theme, value: tet }
+              - { label: Valentine theme (14/02), value: valentine }
+              - { label: 8/3 theme, value: women }
           - name: greeting
             label: Lời chúc Tết
             default: Chúc Mừng Năm Mới
             hint: Chỉ hiện ở đầu trang chủ khi đang dùng Tết theme.
+          - name: greetingValentine
+            label: Lời chúc Valentine
+            default: Valentine ngọt ngào
+            hint: Chỉ hiện ở đầu trang chủ khi đang dùng Valentine theme.
+          - name: greetingWomen
+            label: Lời chúc 8/3
+            default: Chúc mừng ngày 8/3
+            hint: Chỉ hiện ở đầu trang chủ khi đang dùng 8/3 theme.
       - name: site
         label: Thông tin tiệm
         file: /src/data/site.json

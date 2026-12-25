@@ -1,0 +1,15 @@
+/* 8/3 theme: a spring garden in mint, lavender and mimosa, with tulips, butterflies and a lady in áo dài */
+.theme-women {
+  --blush: #f1f8ee; --petal: #fbeaa8; --rose: #f7d774; --ruby: #6b429c; --wine: #34235a; /* the site's own names, re-coloured */
+  --btn: #6b429c; --btn-text: #fff; --btn-hover: #55307f; --chip: #e2d5f5; --chip-hover: #d2bff0;
+  --bar: #cdb8ee; --bar-text: #34235a; --plaque: #fffefa; --trim: #f7cf4e;
+  --hero: #e6f2df; --fade: #f1f8eef7 24%, #e9f4e4d1 46%, #dff0d870 70%; --fade-phone: #f1f8eef7 34%, #e9f4e4cc 54%, #dff0d880 72%;
+  --card: #6b429c; --card-title: #ffe48a; --window: #fdf3c4, #c4a6ea;
+  --foot: #3d2560; --foot-text: #f5efff; --foot-btn: #f7d774; --foot-btn-text: #3d2560;
+  --edge: url(/themes/women/edge.svg); --edge-about: url(/themes/women/edge-about.svg); --edge-footer: url(/themes/women/edge-footer.svg);
+  --wire: url(/themes/women/string.svg); --pendant: url(/themes/women/flag.svg);
+  --branch: url(/themes/women/branch.svg); --hex: url(/themes/women/hex.svg); --hang-left: url(/themes/women/butterfly.svg); --hang-right: url(/themes/women/tag.svg);
+  --guest: url(/themes/women/guest.svg); --guest-move: url(/themes/women/guest-move.svg); --guest-pivot: 81% 11%; --guest-motion: hover 1.4s ease-in-out infinite alternate;
+  --left: url(/themes/women/left.svg); --left-move: url(/themes/women/left-move.svg); --left-pivot: 18% 16%; --left-motion: hover 1.7s ease-in-out infinite alternate;
+  --right: url(/themes/women/right.svg); --right-move: url(/themes/women/right-move.svg); --right-pivot: 42% 43.5%; --right-motion: beckon .9s ease-in-out infinite alternate;
+}

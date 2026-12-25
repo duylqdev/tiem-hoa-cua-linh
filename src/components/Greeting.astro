@@ -1,16 +1,19 @@
 ---
-// The Tết greeting at the top of the home page, with the days left until Tết.
-import chosen from '../data/theme.json';
+// The greeting at the top of the home page in a festive theme, with the days left until the day itself.
+import { theme } from '../themes';
+const { greeting, day } = theme.festive!;
 ---
-<p class="greeting"><strong>{chosen.greeting}</strong><span></span></p>
+<p class="greeting" data-day={JSON.stringify(day)}><strong>{greeting}</strong><span></span></p>
 <script>
-  // Mùng 1 in Vietnam, and the goat's year first. Add later years here.
-  const years = [['2027-02-06', 'Đinh Mùi'], ['2028-01-26', 'Mậu Thân'], ['2029-02-13', 'Kỷ Dậu'], ['2030-02-02', 'Canh Tuất']];
-  const today = Date.parse(new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }));
-  for (const [day, year] of years) {
-    const left = Math.round((Date.parse(day) - today) / 864e5);
-    if (left < -9 || left > 90) continue;
-    document.querySelector('.greeting span')!.textContent = left > 0 ? `Còn ${left} ngày nữa là Tết ${year}` : `Mùng ${1 - left} Tết ${year}`;
+  const box = document.querySelector<HTMLElement>('.greeting')!;
+  const day: 'tet' | [string, string] = JSON.parse(box.dataset.day!);
+  const now = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' });
+  // Mùng 1 in Vietnam. Add later years here.
+  const tet = [['2027-02-06', 'Tết Đinh Mùi'], ['2028-01-26', 'Tết Mậu Thân'], ['2029-02-13', 'Tết Kỷ Dậu'], ['2030-02-02', 'Tết Canh Tuất']];
+  for (const [date, name] of day === 'tet' ? tet : [[`${now.slice(0, 4)}-${day[0]}`, day[1]], [`${+now.slice(0, 4) + 1}-${day[0]}`, day[1]]]) {
+    const left = Math.round((Date.parse(date) - Date.parse(now)) / 864e5);
+    if (left > 90 || left < (day === 'tet' ? -9 : 0)) continue;
+    box.querySelector('span')!.textContent = left > 0 ? `Còn ${left} ngày nữa là ${name}` : day === 'tet' ? `Mùng ${1 - left} ${name}` : 'Hôm nay là ngày đặc biệt!';
     break;
   }
 </script>

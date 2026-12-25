@@ -1,10 +1,13 @@
 ---
-// Đào and mai petals falling over the page in the Tết theme, and a few fireworks when a visit begins.
+// What drifts over the page in a festive theme. Blossoms: đào and mai petals, and a few fireworks when a visit begins.
+// Hearts: they rise. Spring: petals, and butterflies that fly across.
+interface Props { kind: string }
 ---
-<canvas class="blossoms" aria-hidden="true"></canvas>
+<canvas class="adrift" data-kind={Astro.props.kind} aria-hidden="true"></canvas>
 <script>
-  const canvas = document.querySelector<HTMLCanvasElement>('.blossoms')!;
+  const canvas = document.querySelector<HTMLCanvasElement>('.adrift')!;
   const pen = canvas.getContext('2d')!;
+  const kind = canvas.dataset.kind, rising = kind === 'hearts';
   let w = 0, h = 0;
   const fit = () => {
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -16,11 +19,14 @@
   addEventListener('resize', fit);
 
   const any = (a: number, b: number) => a + Math.random() * (b - a);
-  const shape = new Path2D('M0 10C-9 5-9-5-4-9Q-1-10 0-7Q1-10 4-9C9-5 9 5 0 10Z'), vein = new Path2D('M0 9Q1 2 0-4');
-  const colours = [['#f27a9b', '#d64773'], ['#f9a8bd', '#e2638a'], ['#fcc419', '#e08a00'], ['#e45a83', '#b93160'], ['#f9a8bd', '#e2638a']];
+  const shape = new Path2D(rising ? 'M0 10C-13-1-11-10-5-10C-2-10-1-8 0-6C1-8 2-10 5-10C11-10 13-1 0 10Z' : 'M0 10C-9 5-9-5-4-9Q-1-10 0-7Q1-10 4-9C9-5 9 5 0 10Z'), vein = new Path2D('M0 9Q1 2 0-4');
+  const wings = new Path2D('M0 0C-3-11-16-13-17-6C-17 1-8 4 0 1C-8 3-13 8-10 12C-6 15-1 8 0 2Z'), body = new Path2D('M0-4V8M0-5L-3-10M0-5L3-10');
+  const colours = rising ? [['#f4497f'], ['#ffffff'], ['#d92e69'], ['#ff7fa5'], ['#fff0f5']]
+    : kind === 'spring' ? [['#ffb0c4', '#e56a8d'], ['#c4a6ea', '#8a5cc0'], ['#f7cf4e', '#d9a51f'], ['#ffffff', '#cdbde6'], ['#f79ab4', '#d9557c']]
+    : [['#f27a9b', '#d64773'], ['#f9a8bd', '#e2638a'], ['#fcc419', '#e08a00'], ['#e45a83', '#b93160'], ['#f9a8bd', '#e2638a']];
   const petals = Array.from({ length: w < 760 ? 24 : 46 }, (_, i) => {
     const near = Math.random();
-    return { x: Math.random(), y: Math.random(), size: .55 + near * .75, speed: 34 + near * 46, sway: any(14, 46), pace: any(.5, 1.2), turn: any(-1.1, 1.1), flip: any(.8, 1.9), phase: any(0, 6.28), colour: colours[i % 5], show: 0 };
+    return { x: Math.random(), y: Math.random(), size: .55 + near * .75, speed: 34 + near * 46, sway: any(14, 46), pace: any(.5, 1.2), turn: any(-1.1, 1.1), flip: any(.8, 1.9), phase: any(0, 6.28), colour: colours[i % 5], show: 0, fly: kind === 'spring' && i % 6 === 0 };
   });
 
   type Spark = { x: number; y: number; vx: number; vy: number; age: number; life: number; colour: string };
@@ -28,7 +34,7 @@
   const shells: { at: number; x: number; y: number }[] = [];
   let seen = false;
   try { seen = !!sessionStorage.getItem('tet'); sessionStorage.setItem('tet', '1'); } catch {}
-  if (!seen) for (let i = 0; i < 8; i++) shells.push({ at: 900 + i * 620, x: [.2, .72, .45, .88, .1, .6, .32, .8][i], y: any(.14, .42) });
+  if (!seen && kind === 'blossoms') for (let i = 0; i < 8; i++) shells.push({ at: 900 + i * 620, x: [.2, .72, .45, .88, .1, .6, .32, .8][i], y: any(.14, .42) });
   const burst = (x: number, y: number) => {
     const tint = [['#e08a00', '#f6b21c'], ['#d8283a', '#ee9d0a'], ['#e2487a', '#ee9d0a']][Math.floor(Math.random() * 3)], force = Math.min(w, 900) * any(.2, .3);
     for (let i = 0; i < 64; i++) { const a = (i / 64) * 6.283 + any(-.05, .05), v = force * (i % 2 ? any(.85, 1) : any(.4, .6)); sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, age: 0, life: any(1.4, 2.1), colour: tint[i % 2] }); }
@@ -45,13 +51,24 @@
     const over = (x: number, y: number, r: number) => boxes.some((b) => x > b.left - r && x < b.right + r && y > b.top - r && y < b.bottom + r);
     pen.clearRect(0, 0, w, h);
     for (const p of petals) {
-      p.y += (p.speed * dt) / h; p.x += (wind * dt) / w;
-      if (p.y > 1.04) { p.y = -.04; p.x = Math.random(); }
+      p.y += ((p.fly ? Math.sin(t * .7 + p.phase) * 34 : rising ? -p.speed : p.speed) * dt) / h; p.x += ((p.fly ? 26 + p.speed * .5 : wind) * dt) / w;
+      if (p.y > 1.04) { p.y = -.04; p.x = Math.random(); } else if (p.y < -.05) p.y = p.fly ? -.05 : 1.04;
       if (p.x > 1.05) p.x = -.05;
       const x = p.x * w + Math.sin(t * p.pace + p.phase) * p.sway, y = p.y * h, covered = over(x, y, p.size * 10 + 4);
       p.show += ((covered ? 0 : 1) - p.show) * Math.min(1, dt * (covered ? 14 : 4));
       if (p.show < .02) continue;
       pen.save(); pen.globalAlpha = p.show * .95;
+      if (p.fly) {
+        const s = p.size * 1.15, flap = .3 + .7 * Math.abs(Math.sin(t * 7 + p.phase));
+        pen.translate(x, y); pen.rotate(.35 + Math.sin(t * .7 + p.phase) * .3); pen.fillStyle = p.colour[1];
+        for (const side of [1, -1]) { pen.save(); pen.scale(side * s * flap, s); pen.fill(wings); pen.restore(); }
+        pen.scale(s, s); pen.strokeStyle = '#4a2f6b'; pen.lineWidth = 1.6; pen.lineCap = 'round'; pen.stroke(body);
+        pen.restore(); continue;
+      }
+      if (rising) {
+        pen.translate(x, y); pen.rotate(Math.sin(t * p.pace + p.phase) * .35); pen.scale(p.size, p.size);
+        pen.globalAlpha *= .85; pen.fillStyle = p.colour[0]; pen.fill(shape); pen.restore(); continue;
+      }
       pen.translate(x, y); pen.rotate(t * p.turn + p.phase); pen.scale(p.size * (.35 + .65 * Math.abs(Math.cos(t * p.flip + p.phase))), p.size);
       pen.fillStyle = p.colour[0]; pen.fill(shape); pen.strokeStyle = p.colour[1]; pen.lineWidth = 1.2; pen.stroke(vein);
       pen.restore();

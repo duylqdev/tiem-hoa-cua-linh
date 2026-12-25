@@ -1,4 +1,4 @@
-// Draws the flat 2D pictures of the Christmas and Tết themes into public/themes: node scripts/draw-themes.mjs
+// Draws the flat 2D pictures of the Christmas, Tết, Valentine and 8/3 themes into public/themes: node scripts/draw-themes.mjs
 import { writeFileSync } from 'node:fs';
 const { sin, cos, PI, hypot, abs } = Math;
 let seed = 1;
@@ -57,7 +57,7 @@ seed = 9;
   save('christmas/tree', 280, 378, `${oval(140, 363, 134, 15, '#f7fbfd')}${bar(124, 300, 32, 60, '#8a4f2d', 4)}${bar(142, 300, 14, 60, '#6c3a20', 3)}
     ${tiers.map(tier).join('')}
     ${ball(84, 288, RED)}${ball(140, 293, '#4a90d9')}${ball(196, 288, GOLD)}${ball(104, 226, GOLD)}${ball(150, 233, RED)}${ball(188, 224, '#4a90d9')}${ball(116, 170, '#4a90d9')}${ball(162, 170, GOLD)}${ball(140, 118, RED)}
-    ${fill(`${star}Z`, GOLD, `stroke="${GOLD}" stroke-width="5" stroke-linejoin="round"`)}${fill(`M${C} 16L146.500 33L165 34L151 45L155 63L${C} 53Z`, AMBER, 'opacity=".55"')}
+    ${fill(`${star}Z`, GOLD, `stroke="${GOLD}" stroke-width="5" stroke-linejoin="round"`)}${fill(`M${C} 16L146.5 33L165 34L151 45L155 63L${C} 53Z`, AMBER, 'opacity=".55"')}
     ${gift(38, 318, 56, 46, RED, DEEP, GOLD)}${gift(196, 310, 48, 54, '#4a90d9', '#336fb0', GOLD)}${gift(154, 334, 38, 31, GOLD, AMBER, RED)}`);
 }
 save('christmas/bell', 168, 185, `<g transform="rotate(16 84 92)">${dot(84, 158, 13, AMBER)}
@@ -75,7 +75,7 @@ save('christmas/bell', 168, 185, `<g transform="rotate(16 84 92)">${dot(84, 158,
 /* ---------- Tết ---------- */
 const LUCKY = '#cf2030', DARK = '#a51322', WOOD = '#6e4130', LEAF = '#6faa3c', PINE = '#3f7f3a';
 // Blossoms are drawn once and placed many times
-const blossom = (id, petal, edge, heart) => `<g id="${id}">${[0, 72, 144, 216, 288].map((a) => `<ellipse cy="-6" rx="4.700" ry="5.400" fill="${petal}" transform="rotate(${a})"/>`).join('')}${[36, 108, 180, 252, 324].map((a) => `<path d="M0 0V-5" stroke="${edge}" stroke-width="1.200" transform="rotate(${a})"/>`).join('')}<circle r="2.400" fill="${heart}"/></g>`.replace(/\.(\d)00/g, '.$1');
+const blossom = (id, petal, edge, heart) => `<g id="${id}">${[0, 72, 144, 216, 288].map((a) => `<ellipse cy="-6" rx="4.7" ry="5.4" fill="${petal}" transform="rotate(${a})"/>`).join('')}${[36, 108, 180, 252, 324].map((a) => `<path d="M0 0V-5" stroke="${edge}" stroke-width="1.2" transform="rotate(${a})"/>`).join('')}<circle r="2.4" fill="${heart}"/></g>`.replace(/\.(\d)00/g, '.$1');
 const PEACH = [blossom('a', '#f27a9b', '#d64773', '#ffd56b'), blossom('b', '#f9a8bd', '#e2638a', '#ffd56b'), blossom('d', '#e45a83', '#b93160', '#ffd56b')].join('');
 const MAI = [blossom('a', '#fcc419', '#e08a00', '#c9500c'), blossom('b', '#ffd84d', '#eba000', '#c9500c'), blossom('d', '#f4ab0b', '#c97800', '#a83c08')].join('');
 const spot = (id, x, y, s) => `<use href="#${id}" transform="translate(${n(x)} ${n(y)})rotate(${Math.round(any(0, 72))})scale(${n(s * 10) / 10})"/>`.replace(/scale\(([\d.]+)\)/, (_, v) => `scale(${(+v).toFixed(2)})`);
@@ -101,7 +101,7 @@ const plant = ({ file, defs, start, trunk, limbs, lean, reach, buds, leaves, pot
       else front += dot(fx, fy, n(any(2.4, 3.6)), buds);
     }
   }
-  save(file, 280, 378, `<defs>${defs}</defs>${oval(140, 364, 130, 12, DARK)}${oval(140, 361, 130, 12, LUCKY)}<ellipse cx="140" cy="361" rx="120" ry="8.500" fill="none" stroke="${GOLD}" stroke-width="2"/>${back}${wood}${twigs}${front}${hang}${pot}${foot}`);
+  save(file, 280, 378, `<defs>${defs}</defs>${oval(140, 364, 130, 12, DARK)}${oval(140, 361, 130, 12, LUCKY)}<ellipse cx="140" cy="361" rx="120" ry="8.5" fill="none" stroke="${GOLD}" stroke-width="2"/>${back}${wood}${twigs}${front}${hang}${pot}${foot}`);
 };
 const zigzag = [[140, 296], [150, 262], [128, 226], [147, 186], [132, 144], [142, 108], [138, 80]];
 plant({ file: 'tet/dao', defs: PEACH, start: 14, trunk: zigzag, limbs: 17, lean: (t) => .08 + t * .8, reach: (t) => 126 - 50 * t, buds: '#c92a5a', leaves: .1,
@@ -120,7 +120,7 @@ save('tet/goat', 280, 329, `<defs>${PEACH}</defs>${oval(140, 319, 104, 9, DARK)}
   ${line('M118 272V298M162 272V298', TINT, 26)}${fill('M100 300Q102 288 118 288T136 300V314H100ZM144 300Q146 288 162 288T180 300V314H144Z', INK)}
   <clipPath id="r"><path d="M112 160Q140 148 168 160C184 196 198 244 204 284Q140 304 76 284C82 244 96 196 112 160Z"/></clipPath>
   <g clip-path="url(#r)">${bar(70, 140, 140, 170, LUCKY, 0)}${fill('M166 140C176 200 182 250 178 310H220V140Z', DARK)}
-    ${[[112, 214], [146, 232], [104, 256], [138, 272], [172, 262]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="${GOLD}" stroke-width="2.500"/><circle cx="${x}" cy="${y}" r="3.500" fill="${GOLD}"/>`).join('')}${line('M70 286Q140 306 210 286', GOLD, 9)}</g>
+    ${[[112, 214], [146, 232], [104, 256], [138, 272], [172, 262]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="${GOLD}" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="3.5" fill="${GOLD}"/>`).join('')}${line('M70 286Q140 306 210 286', GOLD, 9)}</g>
   ${line('M140 166Q168 176 176 208', GOLD, 3)}${dot(153, 171, 4, GOLD)}${dot(167, 185, 4, GOLD)}${dot(175, 203, 4, GOLD)}
   ${line('M120 160Q140 170 160 160', CLOTH, 13)}
   ${line('M178 178Q206 196 212 218', DARK, 38)}${line('M176 176Q204 194 210 214', LUCKY, 32)}${line('M196 228L228 212', GOLD, 8)}${line('M224 246V196', WOOD, 5)}${dot(220, 234, 14, WOOL)}
@@ -139,27 +139,127 @@ save('tet/lantern', 168, 220, `${line('M84 6V26', AMBER, 5)}${bar(54, 24, 60, 14
 save('tet/lixi', 150, 196, `<g transform="rotate(11 75 98)">${bar(28, 24, 94, 150, LUCKY, 8)}${bar(35, 31, 80, 136, 'none', 5).replace('/>', ` stroke="${GOLD}" stroke-width="3"/>`)}${fill('M28 32A8 8 0 0 1 36 24H114A8 8 0 0 1 122 32V48L75 82L28 48Z', DARK)}${line('M30 49L75 82L120 49', GOLD, 4)}${dot(75, 104, 27, GOLD)}<g transform="translate(75 104)scale(2.05)">${blossom('q', '#d8283a', '#a51322', '#ffe08a').replace(' id="q"', '')}</g>${line('M56 148H94', GOLD, 4)}</g>`);
 
 // Blossom branches that rest along the top of a picture
-const bough = (path, { every, size, thick }) => {
-  let wood = '', twig = '', back = '', front = ''; const mai = MAI.replace(/id="(\w)"/g, 'id="m$1"');
+const TET = { defs: PEACH + MAI.replace(/id="(\w)"/g, 'id="m$1"'), pick: () => (rnd() < .13 ? 'm' : '') + (rnd() < .45 ? 'a' : rnd() < .6 ? 'b' : 'd'), stem: WOOD, bud: '#c92a5a' };
+const bough = (path, { every, size, thick, defs, pick, stem, bud } = {}) => {
+  let wood = '', twig = '', back = '', front = '';
   for (let i = 0; i < path.length - 1; i++) {
     const [ax, ay] = path[i], [bx, by] = path[i + 1], l = hypot(bx - ax, by - ay), nx = (by - ay) / l, ny = -(bx - ax) / l;
-    wood += line(`M${n(ax)} ${n(ay)}L${n(bx)} ${n(by)}`, WOOD, n(thick(i / path.length)));
+    wood += line(`M${n(ax)} ${n(ay)}L${n(bx)} ${n(by)}`, stem, n(thick(i / path.length)));
     for (let s = any(0, every); s < l; s += every * any(.6, 1.4)) {
       const x = ax + (bx - ax) * s / l, y = ay + (by - ay) * s / l, side = rnd() < .66 ? 1 : -1, o = side * any(3, side > 0 ? 16 : 20), ex = x + nx * o + any(-7, 7), ey = y + ny * o, kind = rnd();
-      twig += line(`M${n(x)} ${n(y)}L${n(ex)} ${n(ey)}`, WOOD, 2.2);
-      if (kind < .64) { const f = spot((rnd() < .13 ? 'm' : '') + (rnd() < .45 ? 'a' : rnd() < .6 ? 'b' : 'd'), ex, ey, size * any(.75, 1.15)); rnd() < .3 ? back += f : front += f; }
+      twig += line(`M${n(x)} ${n(y)}L${n(ex)} ${n(ey)}`, stem, 2.2);
+      if (kind < .64) { const f = spot(pick(), ex, ey, size * any(.75, 1.15)); rnd() < .3 ? back += f : front += f; }
       else if (kind < .82) front += leaf(ex, ey, 14 * size, side > 0 ? any(-150, -30) : any(30, 150), rnd() < .6 ? LEAF : PINE);
-      else front += dot(ex, ey, n(3.6 * size), '#c92a5a');
+      else front += dot(ex, ey, n(3.6 * size), bud);
     }
   }
-  return `<defs>${PEACH}${mai}</defs>${back}${wood}${twig}${front}`;
+  return `<defs>${defs}</defs>${back}${wood}${twig}${front}`;
 };
 seed = 51;
-save('tet/branch', 900, 70, bough(Array.from({ length: 31 }, (_, i) => [i * 31 - 10, 34 + 5 * sin(i * 1.1) + any(-2, 2)]), { every: 15, size: 1, thick: () => 6 }));
+save('tet/branch', 900, 70, bough(Array.from({ length: 31 }, (_, i) => [i * 31 - 10, 34 + 5 * sin(i * 1.1) + any(-2, 2)]), { ...TET, every: 15, size: 1, thick: () => 6 }));
 seed = 77;
-save('tet/hex', 336, 385, bough(Array.from({ length: 15 }, (_, i) => { const x = 14 + i * 22; return [x, 21 + abs(x - 168) * .577 + any(-2, 2)]; }), { every: 10, size: 1.15, thick: (t) => 6 - t * 2.500 }));
+save('tet/hex', 336, 385, bough(Array.from({ length: 15 }, (_, i) => { const x = 14 + i * 22; return [x, 21 + abs(x - 168) * .577 + any(-2, 2)]; }), { ...TET, every: 10, size: 1.15, thick: (t) => 6 - t * 2.5 }));
 
 // A row of scallops for the edge of a coloured band
-const scallop = (file, colour) => save(file, 36, 16, `${fill('M0 0H36V3A18 13 0 0 1 0 3Z', colour)}${line('M0 3A18 11 0 0 0 36 3M9 0A9 6 0 0 0 27 0', GOLD, 2)}`);
+const scallop = (file, colour, trim = GOLD) => save(file, 36, 16, `${fill('M0 0H36V3A18 13 0 0 1 0 3Z', colour)}${line('M0 3A18 11 0 0 0 36 3M9 0A9 6 0 0 0 27 0', trim, 2)}`);
 scallop('tet/edge', LUCKY); scallop('tet/edge-footer', '#8a0f1d'); scallop('tet/edge-gold', '#f9d98f');
 save('tet/string', 120, 18, line('M0 2Q60 26 120 2', '#7a1a12', 2));
+
+/* ---------- Shared by Valentine and 8/3 ---------- */
+const along = (step = 31) => Array.from({ length: 31 }, (_, i) => [i * step - 10, 34 + 5 * sin(i * 1.1) + any(-2, 2)]);
+const gable = () => Array.from({ length: 15 }, (_, i) => { const x = 14 + i * 22; return [x, 21 + abs(x - 168) * .577 + any(-2, 2)]; });
+const garland = (dir, start, look) => {
+  seed = start; save(dir + '/branch', 900, 70, bough(along(), { ...look, every: 15, size: 1, thick: () => 5 }));
+  seed = start + 30; save(dir + '/hex', 336, 385, bough(gable(), { ...look, every: 10, size: 1.15, thick: (t) => 5 - t * 2 }));
+};
+const heart = (x, y, s, colour, turn = 0) => '<path d="M0 34C-46 4 -40 -32 -18 -32C-8 -32 -2 -26 0 -18C2 -26 8 -32 18 -32C40 -32 46 4 0 34Z" fill="' + colour + '" transform="translate(' + n(x) + ' ' + n(y) + ')rotate(' + turn + ')scale(' + s + ')"/>';
+const halfHeart = (x, y, s, colour, turn = 0) => '<path d="M0 34C46 4 40 -32 18 -32C12 -32 7 -30 4 -26C24 -20 24 8 0 34Z" fill="' + colour + '" transform="translate(' + n(x) + ' ' + n(y) + ')rotate(' + turn + ')scale(' + s + ')"/>';
+const fullHeart = (x, y, s, [a, b], turn = 0) => heart(x, y, s, a, turn) + halfHeart(x, y, s, b, turn) + '<ellipse cx="-20" cy="-17" rx="5" ry="8" fill="#ffffff90" transform="translate(' + n(x) + ' ' + n(y) + ')rotate(' + turn + ')scale(' + s + ')rotate(35 -20 -17)"/>';
+const gift = (x, y, w, h, c, d, r) => bar(x, y, w, h, c, 4) + bar(x + w * .7, y, w * .3, h, d, 4) + bar(x + w / 2 - 6, y, 12, h, r, 0) + bar(x - 5, y - 7, w + 10, 16, c, 4) + bar(x + w / 2 - 6, y - 7, 12, 16, r, 0);
+const bow = (x, y, s, a, b) => '<g transform="translate(' + x + ' ' + y + ')scale(' + s + ')">' + fill('M0 0C-14 -20 -38 -18 -36 0C-38 18 -14 18 0 0ZM0 0C14 -20 38 -18 36 0C38 18 14 18 0 0Z', a) + fill('M0 0C-12 -9 -24 -8 -26 0C-24 8 -12 8 0 0ZM0 0C12 -9 24 -8 26 0C24 8 12 8 0 0Z', b) + line('M-4 4L-16 28M4 4L16 28', a, 8) + dot(0, 0, 7, b) + '</g>';
+
+/* ---------- Valentine ---------- */
+const ROSE = '#ee3f74', BERRY = '#c4245a', BLUSH = '#ffb3c9', PALE = '#ffe3ec', PLUM = '#4a1240';
+const rose = (id, a, b, c) => '<g id="' + id + '">' + [0, 72, 144, 216, 288].map((q) => '<circle cy="-5.5" r="5.5" fill="' + a + '" transform="rotate(' + q + ')"/>').join('') + '<circle r="6.8" fill="' + b + '"/><path d="M-4.5 1C-4 -5 4 -5.5 4.5 -1C5 4 -2 5 -2 1C-2 -2 2 -2 2 .5" fill="none" stroke="' + c + '" stroke-width="1.7" stroke-linecap="round"/></g>';
+garland('valentine', 91, { defs: rose('a', ROSE, '#e22d65', '#8f1340') + rose('b', '#ffc2d4', '#ff9dba', '#d9517f') + '<path id="d" d="M0 8C-11 1 -9 -8 -4 -8C-2 -8 0 -6 0 -4C0 -6 2 -8 4 -8C9 -8 11 1 0 8Z" fill="#ff6f98"/>', pick: () => (rnd() < .45 ? 'a' : rnd() < .7 ? 'b' : 'd'), stem: '#e8b75a', bud: '#ffd98a' });
+save('valentine/heart', 168, 220, line('M84 0V58', '#e8b75a', 5) + bow(84, 60, .8, PALE, BLUSH) + fullHeart(84, 134, 1.75, [ROSE, BERRY]));
+save('valentine/letter', 150, 196, line('M75 0L36 62M75 0L114 62', '#e8b75a', 4) + '<g transform="rotate(-6 75 110)">' + bar(12, 58, 126, 92, PALE, 8) + fill('M12 66L75 112L138 66V142A8 8 0 0 1 130 150H20A8 8 0 0 1 12 142Z', '#ffd0de') + fill('M20 58H130A8 8 0 0 1 138 66L75 116L12 66A8 8 0 0 1 20 58Z', '#fff4f7') + line('M13 67L75 115L137 67', BLUSH, 3) + '</g>' + fullHeart(75, 114, .62, [ROSE, BERRY]));
+{
+  const FURB = '#c98a55', FURD = '#a96c3c', MUZ = '#f3d5ae';
+  save('valentine/left', 280, 378, oval(140, 364, 130, 12, '#d9527f') + oval(140, 361, 130, 12, '#ef7fa3')
+    + oval(76, 312, 34, 40, FURD, 20) + oval(204, 312, 34, 40, FURD, -20)
+    + oval(140, 268, 74, 84, FURB) + fill('M160 187C206 200 226 270 204 316C194 338 176 348 156 351C190 310 190 230 160 187Z', FURD) + oval(140, 284, 44, 54, MUZ)
+    + dot(84, 78, 27, FURB) + dot(196, 78, 27, FURD) + dot(84, 80, 15, '#f2a7a0') + dot(196, 80, 15, '#e59389')
+    + oval(140, 128, 76, 68, FURB) + fill('M170 65C214 82 228 130 206 164C196 182 178 192 158 194C196 164 200 104 170 65Z', FURD)
+    + oval(140, 152, 36, 28, MUZ) + fill('M128 138Q140 131 152 138Q152 150 140 152Q128 150 128 138Z', '#4b2a20') + line('M140 152V160M128 162Q134 170 140 161Q146 170 152 162', '#4b2a20', 3.5)
+    + dot(108, 122, 8.5, INK) + dot(172, 122, 8.5, INK) + dot(111, 119, 3, WHITE) + dot(175, 119, 3, WHITE) + oval(92, 144, 12, 8, '#f0938a') + oval(188, 144, 12, 8, '#e5837a')
+    + bow(140, 200, .95, ROSE, BERRY)
+    + oval(78, 336, 32, 30, FURB) + oval(202, 336, 32, 30, FURB) + [78, 202].map((x) => oval(x, 341, 14, 12, MUZ) + dot(x - 15, 322, 5, MUZ) + dot(x, 317, 5, MUZ) + dot(x + 15, 322, 5, MUZ)).join(''));
+  save('valentine/left-move', 280, 378, fullHeart(140, 270, 1.62, [ROSE, BERRY]) + line('M76 236Q70 262 88 276', FURB, 34) + line('M204 236Q210 262 192 276', FURD, 34) + oval(91, 278, 17, 16, FURB) + oval(189, 278, 17, 16, FURB));
+}
+save('valentine/right', 280, 378, oval(140, 364, 130, 12, '#d9527f') + oval(140, 361, 130, 12, '#ef7fa3') + gift(98, 292, 84, 68, PALE, '#ffc9d9', ROSE) + bow(140, 284, .75, ROSE, BERRY)
+  + gift(38, 326, 44, 36, '#e8b75a', '#cf9a3d', WHITE) + bow(60, 318, .45, WHITE, PALE) + '<g transform="translate(206 338)">' + line('M0 18L34 -14M10 20L46 2', '#5d9a4a', 4) + '</g>'
+  + '<defs>' + rose('a', ROSE, '#e22d65', '#8f1340') + '</defs><use href="#a" transform="translate(243 321)scale(1.300)"/><use href="#a" transform="translate(254 342)scale(1.200)"/>');
+{
+  const put = [[86, 118, 1.15, [ '#ff86a9', '#ee6390'], -10], [198, 112, 1.2, ['#fff0f5', '#ffd0de'], 10], [60, 186, .9, ['#fff0f5', '#ffd0de'], -14], [222, 182, .95, [ROSE, BERRY], 14], [140, 60, 1.25, [ROSE, BERRY], 0], [142, 152, 1.35, ['#e8b75a', '#cf9a3d'], 2]];
+  save('valentine/right-move', 280, 378, put.map(([x, y, s]) => line('M' + x + ' ' + n(y + 34 * s) + 'Q' + n((x + 140) / 2 + (x - 140) * .3) + ' 250 140 284', BERRY, 1.8)).join('') + put.map(([x, y, s, c, t]) => fill('M' + (x - 5) + ' ' + n(y + 34 * s + 7) + 'h10l-5 -9Z', c[1]) + fullHeart(x, y, s, c, t)).join(''));
+}
+{
+  const bird = (a, b, c) => fill('M40 236L6 288L30 292L66 262Z', b) + oval(88, 214, 54, 60, a) + fill('M88 154A54 60 0 0 1 88 274C62 274 58 250 84 240C110 230 112 180 88 154Z', c) + fill('M34 206C44 192 78 196 84 222C82 254 50 262 38 246Z', b) + line('M46 236Q58 240 68 232M44 222Q58 226 70 218', a, 3)
+    + dot(108, 192, 7, INK) + dot(110.500, 189.500, 2.4, WHITE) + oval(100, 210, 8, 5.5, '#ff8fae') + fill('M126 194L144 204L126 212Z', '#f6bd42') + line('M80 272V288M98 272V288', '#e39a2d', 5) + line('M84 154Q80 140 70 138M88 154Q90 140 84 132', b, 5);
+  save('valentine/guest', 280, 329, line('M8 292Q140 304 272 290', WOOD, 13) + line('M214 298Q238 312 258 310', WOOD, 6) + leaf(258, 308, 18, -30, LEAF) + leaf(30, 286, 16, -140, LEAF) + bird('#ff9dba', '#ee5f8c', PALE) + '<g transform="matrix(-1 0 0 1 280 0)">' + bird('#a9c8f5', '#6d9ae0', '#eaf2ff') + '</g>');
+  save('valentine/guest-move', 280, 329, fullHeart(140, 92, 1.25, [ROSE, BERRY]) + fullHeart(196, 50, .45, ['#ff86a9', '#ee6390'], 14) + fullHeart(88, 44, .36, [BLUSH, '#ff9dba'], -14));
+}
+save('valentine/string', 120, 18, line('M0 2Q60 26 120 2', '#8c1040', 2));
+scallop('valentine/edge', '#d92e69', PALE); scallop('valentine/edge-about', '#ff9fbd', WHITE); scallop('valentine/edge-footer', '#b01a50', BLUSH);
+
+/* ---------- 8/3 ---------- */
+const VIOLET = '#8a5cc0', LILAC = '#c4a6ea', DUSK = '#6b429c', SUN = '#f7cf4e', STEM = '#6b9e4c', MOSS = '#4e7f3a';
+const daisy = '<g id="a">' + Array.from({ length: 9 }, (_, i) => '<ellipse cy="-7" rx="2.6" ry="4.8" fill="#fff" stroke="#e3dff0" stroke-width=".5" transform="rotate(' + i * 40 + ')"/>').join('') + '<circle r="3.6" fill="' + SUN + '"/></g>';
+const SPRING = daisy + blossom('b', '#c4a6ea', '#8a5cc0', '#f7cf4e') + blossom('d', '#ffb0c4', '#e56a8d', '#fff2b8');
+garland('women', 141, { defs: SPRING, pick: () => (rnd() < .45 ? 'a' : rnd() < .6 ? 'b' : 'd'), stem: STEM, bud: SUN });
+const tulip = (x, y, s, turn, [a, b, c]) => '<g transform="translate(' + n(x) + ' ' + n(y) + ')rotate(' + n(turn) + ')scale(' + s + ')">' + fill('M-16 -30C-10 -24 -6 -24 0 -36C6 -24 10 -24 16 -30C22 -8 14 8 0 8C-14 8 -22 -8 -16 -30Z', a) + fill('M16 -30C22 -8 14 8 0 8C10 -2 12 -16 10 -25Z', b) + fill('M0 -36C10 -22 10 -4 0 8C-10 -4 -10 -22 0 -36Z', c) + '</g>';
+const TULIPS = [['#f27a9b', '#d9557c', '#f9a0b8'], ['#a77bd8', '#8a5cc0', '#c4a6ea'], ['#f7cf4e', '#e3b02c', '#ffe48a'], ['#ff9f7d', '#e97c5a', '#ffbda4']];
+const wing = (a, b) => fill('M0 0C-10 -34 -52 -44 -56 -20C-58 2 -28 12 0 4Z', a) + fill('M0 2C-26 8 -44 24 -34 38C-22 48 -4 26 0 8Z', b) + dot(-38, -18, 7, '#ffffffa0') + dot(-26, 26, 4.5, '#ffffffa0');
+const butterfly = (x, y, s, turn, a, b) => '<g transform="translate(' + x + ' ' + y + ')rotate(' + turn + ')scale(' + s + ')">' + wing(a, b) + '<g transform="scale(-1 1)">' + wing(a, b) + '</g>' + line('M0 -12V24', PLUM, 6) + line('M0 -14Q-4 -28 -13 -30M0 -14Q4 -28 13 -30', PLUM, 2.5) + '</g>';
+save('women/butterfly', 168, 220, butterfly(84, 100, 1.35, 10, VIOLET, '#f49ab4'));
+save('women/tag', 150, 196, line('M75 0V52', VIOLET, 4) + '<g transform="rotate(7 75 100)">' + fill('M75 40L122 72V176A10 10 0 0 1 112 186H38A10 10 0 0 1 28 176V72Z', '#fffdf4') + fill('M75 40L122 72V176A10 10 0 0 1 112 186H100V57Z', '#f3ead0') + dot(75, 66, 7, LILAC) + '<circle cx="53" cy="113" r="9.5" fill="none" stroke="' + VIOLET + '" stroke-width="6.5"/><circle cx="53" cy="136" r="12" fill="none" stroke="' + VIOLET + '" stroke-width="6.5"/>' + line('M83 101L70 150', '#f27a9b', 5) + line('M88 108Q96 100 104 107Q109 118 96 123Q112 125 109 139Q101 153 87 144', VIOLET, 6.5) + line('M46 168H104', SUN, 5) + '</g>');
+save('women/flag', 168, 220, fill('M20 6H148L84 176Z', LILAC) + fill('M84 176L148 6H110Z', '#ae8bdb') + line('M20 6H148', WHITE, 9) + '<g transform="translate(82 62)scale(2.600)">' + daisy.replace(' id="a"', '') + '</g>');
+seed = 33;
+{
+  let stems = '', heads = ''; const base = [140, 262];
+  [[-62, 150], [62, 152], [-44, 196], [44, 200], [-78, 104], [78, 108], [-24, 226], [22, 232], [-54, 122], [52, 126], [-14, 168], [16, 160], [0, 122]].forEach(([deg, l], i) => {
+    const a = (deg * PI) / 180, x = base[0] + sin(a) * l * .74, y = base[1] - cos(a) * l;
+    stems += line('M' + n(base[0] + sin(a) * 16) + ' 268Q' + n(base[0] + sin(a) * l * .3) + ' ' + n(y + l * .4) + ' ' + n(x) + ' ' + n(y), i % 2 ? STEM : MOSS, 4.5);
+    heads += tulip(x, y, 1.02, deg * .75, TULIPS[i % 4]);
+  });
+  let leaves = ''; for (const [t, l] of [[-150, 92], [-30, 92], [-122, 120], [-58, 118], [-100, 96], [-78, 100]]) leaves += leaf(140, 268, l, t, l > 95 ? STEM : MOSS);
+  let mimosa = ''; for (const [sx, tx, ty] of [[-1, 50, 226], [1, 232, 230], [-1, 92, 116], [1, 190, 120]]) { mimosa += line('M140 266Q' + (140 + sx * 30) + ' ' + (ty + 20) + ' ' + tx + ' ' + ty, MOSS, 3); for (let i = 0; i < 13; i++) mimosa += dot(tx + any(-17, 17), ty + any(-17, 17), n(any(4, 6)), rnd() < .6 ? SUN : '#ffe07a'); }
+  save('women/left', 280, 378, oval(140, 364, 130, 12, '#b9d6ab') + oval(140, 361, 130, 12, '#cfe6c3') + stems + leaves + mimosa + heads
+    + fill('M100 260H180C184 280 202 296 202 322C202 348 184 360 164 360H116C96 360 78 348 78 322C78 296 96 280 100 260Z', '#fffdf8') + fill('M156 260H180C184 280 202 296 202 322C202 348 184 360 164 360H146C172 346 176 296 156 260Z', '#e9e0f4') + bar(94, 252, 92, 14, LILAC, 7) + line('M84 306Q140 322 196 306', VIOLET, 5) + bow(140, 315, .55, VIOLET, DUSK)
+    + gift(216, 330, 40, 32, SUN, '#e3b02c', WHITE) + bow(236, 322, .42, '#f27a9b', '#d9557c'));
+}
+save('women/left-move', 280, 378, butterfly(50, 62, .52, -18, VIOLET, '#f49ab4'));
+{
+  const SKIN = '#f9d0ae', HAIR = '#2d2030', DRESS = '#a77bd8', FOLD = '#8a5cc0';
+  save('women/right', 280, 378, oval(140, 364, 118, 12, '#b9d6ab') + oval(140, 361, 118, 12, '#cfe6c3')
+    + fill('M106 92C96 150 98 190 92 226C110 236 126 226 132 212H150C158 226 172 234 188 224C182 190 184 150 174 92Z', HAIR)
+    + fill('M110 226H172L182 352H146L141 262L136 352H100Z', '#fffdf8') + fill('M150 226H172L182 352H164Z', '#e9e4f2') + bar(102, 348, 34, 10, '#f27a9b', 5) + bar(147, 348, 34, 10, '#f27a9b', 5)
+    + fill('M112 152Q140 142 168 152C172 178 160 192 162 206C168 250 176 296 184 336Q140 350 96 336C104 296 112 250 118 206C120 192 108 178 112 152Z', DRESS) + fill('M152 147Q162 149 168 152C172 178 160 192 162 206C168 250 176 296 184 336Q172 340 158 342C158 290 150 200 152 147Z', FOLD)
+    + '<defs>' + SPRING + '</defs>' + [[112, 312, 1.1], [132, 326, 1.2], [152, 314, 1], [122, 290, .8], [168, 326, .8]].map(([x, y, s], i) => '<use href="#' + (i % 2 ? 'd' : 'a') + '" transform="translate(' + x + ' ' + y + ')scale(' + s + ')"/>').join('')
+    + bar(130, 130, 20, 24, '#eebb95', 6) + fill('M126 144Q140 154 154 144V154Q140 162 126 154Z', FOLD)
+    + oval(140, 110, 30, 33, SKIN) + fill('M110 112C108 84 122 74 142 76C164 76 174 90 170 112C164 104 158 98 150 88C140 98 122 100 110 112Z', HAIR)
+    + line('M122 113Q127 109 132 113M148 113Q153 109 158 113', INK, 3) + oval(120, 122, 6.5, 4.5, '#f7a59b') + oval(160, 122, 6.5, 4.5, '#f7a59b') + line('M133 126Q140 133 147 126', '#d0485f', 3.5)
+    + fill('M66 92L140 34L214 92Q140 112 66 92Z', '#f8e6b4') + fill('M140 34L214 92Q190 99 162 101Z', '#ebd08c') + line('M84 82Q140 98 196 82M102 66Q140 78 178 66M120 52Q140 59 160 52', '#dcbc72', 2) + line('M68 92Q140 112 212 92', '#d1ab5c', 3)
+    + line('M112 100Q114 142 138 148', '#f27a9b', 2.5)
+    + line('M164 164Q196 196 206 214', FOLD, 21) + line('M204 214L186 228', FOLD, 18)
+    + '<g transform="translate(176 196)rotate(14)">' + fill('M-26 -8L0 66L26 -8Z', '#ffe1ea') + fill('M6 48L26 -8H8Z', '#ffc9d9') + tulip(-17, -8, .72, -18, TULIPS[0]) + tulip(17, -8, .72, 18, TULIPS[2]) + tulip(0, -14, .8, 0, TULIPS[3]) + '<use href="#a" transform="translate(-9 2)scale(1.050)"/><use href="#a" transform="translate(10 4)scale(.950)"/>' + bow(1, 34, .42, VIOLET, DUSK) + '</g>' + dot(178, 230, 9, SKIN) + dot(172, 226, 4.5, SKIN));
+  save('women/right-move', 280, 378, line('M118 164L80 172', DRESS, 21) + line('M80 172L58 138', DRESS, 18) + line('M52 126L48 116', SKIN, 11) + oval(47, 112, 9, 11, SKIN, -20) + line('M41 106L36 96M46 103L44 91M52 105L54 94M55 114L62 107', SKIN, 5));
+}
+save('women/guest', 280, 329, oval(140, 317, 84, 9, '#b9d6ab') + line('M126 230L112 312M154 230L168 312M140 230V316', MOSS, 7)
+  + '<defs>' + SPRING + '</defs>' + [[60, 112, -34], [220, 112, 34], [98, 74, -16], [182, 74, 16], [140, 58, 0]].map(([x, y, t], i) => line('M140 210L' + x + ' ' + y, STEM, 5) + tulip(x, y, 1.35, t, TULIPS[i % 4])).join('')
+  + [[62, 150, -160], [218, 150, -20], [118, 92, -110], [164, 92, -70]].map(([x, y, t]) => leaf(x, y, 34, t, STEM)).join('') + [[80, 146], [118, 124], [162, 124], [200, 146], [140, 150]].map(([x, y], i) => '<use href="#' + (i % 2 ? 'b' : 'a') + '" transform="translate(' + x + ' ' + y + ')scale(2)"/>').join('')
+  + fill('M44 146Q90 186 140 164Q190 186 236 146L160 262H120Z', '#fff6da') + fill('M140 164Q190 186 236 146L160 262H146Z', '#f6e3ab') + line('M44 146Q90 186 140 164Q190 186 236 146', WHITE, 5) + bow(140, 250, 1.15, VIOLET, DUSK));
+save('women/guest-move', 280, 329, butterfly(226, 36, .62, 16, VIOLET, '#f49ab4'));
+save('women/string', 120, 18, line('M0 2Q60 26 120 2', WHITE, 3) + line('M0 2Q60 26 120 2', VIOLET, 1.5));
+scallop('women/edge', '#cdb8ee', WHITE); scallop('women/edge-about', '#fbeaa8', '#e3b02c'); scallop('women/edge-footer', '#3d2560', LILAC);
