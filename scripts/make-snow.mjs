@@ -46,23 +46,22 @@ const draw = async (file, w, h, inside, shadow = .4, cut = { left: 0, top: 0, wi
   console.log(file, w, h, `${Math.round(size / 1024)} KB`);
 };
 
-// Around a rectangular picture: four strips, drawn at 3x, that repeat along its edges and overlap at the corners.
+// On a rectangular picture, drawn at 3x: a strip that repeats along the top, and a little down each side that thins out.
 {
-  const L = 660, across = { left: L / 2, top: 0, width: L }, down = { left: 0, top: L / 2, height: L };
-  const top = depth(L, 22, 62, 66), roof = depth(L, 14, 22, 130), left = depth(L, 5, 24, 90), right = depth(L, 5, 24, 90), low = depth(L, 12, 40, 110), under = depth(L, 7, 11, 80);
+  const L = 660, across = { left: L / 2, top: 0, width: L }, thin = (y) => Math.max(0, 1 - y / 320) ** .8;
+  const top = depth(L, 22, 62, 66), roof = depth(L, 14, 22, 130), left = depth(L, 5, 24, 90), right = depth(L, 5, 24, 90);
   await draw('top', L * 2, 150, (x, y) => y - 42 > -roof(x) && y - 42 < top(x), .4, { ...across, height: 150 });
-  await draw('bottom', L * 2, 108, (x, y) => 84 - y > -under(x) && 84 - y < low(x), .4, { ...across, height: 108 });
-  await draw('left', 72, L * 2, (x, y) => x > 6 && x - 18 < left(y), 0, { ...down, width: 72 });
-  await draw('right', 72, L * 2, (x, y) => x < 66 && 54 - x < right(y), 0, { ...down, width: 72 });
+  await draw('left', 72, 360, (x, y) => x > 18 - 12 * thin(y) && x - 18 < left(y) * thin(y) - 1, 0);
+  await draw('right', 72, 360, (x, y) => x < 54 + 12 * thin(y) && 54 - x < right(y) * thin(y) - 1, 0);
 }
-// Around a honeycomb cell: the photo is 600 wide with 36 to spare on every side.
+// On a honeycomb cell, the same way: the photo is 600 wide with 36 to spare on every side.
 {
   const w = 672, h = 770, W = 600, H = 698, m = 36, k = (H / 4) / (W / 2);
-  const top = depth(W, 30, 66, 62), roof = depth(W, 10, 14, 120), l = depth(H, 8, 24, 80), r = depth(H, 8, 24, 80), low = depth(W, 16, 36, 90);
+  const top = depth(W, 30, 66, 62), roof = depth(W, 10, 14, 120), l = depth(H, 8, 24, 80), r = depth(H, 8, 24, 80);
   await draw('hex', w, h, (px, py) => {
-    const x = px - m, y = py - m, a = Math.abs(x - W / 2), up = y - a * k, down = H - a * k - y; // depth below the top edges, height above the bottom ones
-    if (x < -12 || x > W + 12 || up < -roof(x) || down < -12) return false;
-    return up < top(x) || down < low(x) || x < l(y) || W - x < r(y);
+    const x = px - m, y = py - m, a = Math.abs(x - W / 2), up = y - a * k, thin = Math.max(0, Math.min(1, 1 - (y - H / 4) / 210)) ** .8; // depth below the top edges; how much is left on the sides
+    if (x < -12 * thin || x > W + 12 * thin || up < -roof(x)) return false;
+    return up < top(x) || x < l(y) * thin - 1 || W - x < r(y) * thin - 1;
   });
 }
 // Along the top of a band of colour; repeats sideways.

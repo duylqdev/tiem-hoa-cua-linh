@@ -45,27 +45,23 @@
 .theme-christmas footer .btn { background: var(--snow); color: #8c1026; }
 .theme-christmas footer .btn:hover { background: var(--gold); }
 
-/* Snow resting on every picture. The drawings come from scripts/make-snow.mjs */
+/* Snow resting on top of every picture. The drawings come from scripts/make-snow.mjs */
 .theme-christmas { --k: 1; }
 .theme-christmas .mosaic { gap: calc(var(--gap) + 14px); }
 .theme-christmas .mosaic li, .theme-christmas .shot { position: relative; }
 .theme-christmas :is(.mosaic li, .shot)::after {
   content: ''; position: absolute; z-index: 1; pointer-events: none;
   inset: calc(-14px * var(--k)) calc(-6px * var(--k)) calc(-8px * var(--k));
-  border-radius: 10px;
-  padding: calc(20px * var(--k)) 0 calc(14px * var(--k)); /* the side strips stop inside the top and bottom ones */
+  border-radius: 10px 10px 0 0;
   background:
-    url(/themes/christmas/left.webp) 0 0 / calc(24px * var(--k)) calc(220px * var(--k)) no-repeat round,
-    url(/themes/christmas/right.webp) 100% 0 / calc(24px * var(--k)) calc(220px * var(--k)) no-repeat round,
-    url(/themes/christmas/top.webp) 0 0 / calc(220px * var(--k)) calc(50px * var(--k)) round no-repeat,
-    url(/themes/christmas/bottom.webp) 0 100% / calc(220px * var(--k)) calc(36px * var(--k)) round no-repeat;
-  background-origin: content-box, content-box, border-box, border-box;
-  background-clip: content-box, content-box, border-box, border-box;
+    url(/themes/christmas/left.webp?v=2) 0 calc(6px * var(--k)) / calc(24px * var(--k)) calc(120px * var(--k)) no-repeat,
+    url(/themes/christmas/right.webp?v=2) 100% calc(6px * var(--k)) / calc(24px * var(--k)) calc(120px * var(--k)) no-repeat,
+    url(/themes/christmas/top.webp?v=2) 0 0 / calc(220px * var(--k)) calc(50px * var(--k)) round no-repeat;
 }
 .theme-christmas .media { gap: 34px; }
-.theme-christmas a.hex::after { content: ''; position: absolute; inset: -2.8% -3.2%; background: url(/themes/christmas/hex.webp) center / 100% 100%; pointer-events: none; }
-.theme-christmas a.hex:nth-of-type(odd)::after { background: url(/themes/christmas/bell.webp) 50% 0 / 25% no-repeat, url(/themes/christmas/hex.webp) center / 100% 100%; }
-.theme-christmas a.hex:nth-of-type(even)::after { background: url(/themes/christmas/cane.webp) 50% 0 / 20% no-repeat, url(/themes/christmas/hex.webp) center / 100% 100%; }
+.theme-christmas a.hex::after { content: ''; position: absolute; inset: -2.8% -3.2%; background: url(/themes/christmas/hex.webp?v=2) center / 100% 100%; pointer-events: none; }
+.theme-christmas a.hex:nth-of-type(odd)::after { background: url(/themes/christmas/bell.webp) 50% 0 / 25% no-repeat, url(/themes/christmas/hex.webp?v=2) center / 100% 100%; }
+.theme-christmas a.hex:nth-of-type(even)::after { background: url(/themes/christmas/cane.webp) 50% 0 / 20% no-repeat, url(/themes/christmas/hex.webp?v=2) center / 100% 100%; }
 
 /* A bell or a candy cane on each corner of a picture */
 .theme-christmas :is(.mosaic li, .media .shot)::before {
@@ -82,8 +78,8 @@
 /* Santa waves from his own window in the honeycomb, and stands at the foot of every page */
 .window { --x: -.5; --y: 2; --w: 33.333cqw; --h: calc(var(--w) * 1.1547); position: absolute; left: calc(var(--x) * var(--w)); top: calc(var(--y) * var(--h) * .75); width: var(--w); height: var(--h); }
 .window::before { content: ''; position: absolute; inset: 2.5%; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: radial-gradient(circle at 50% 40%, #2c8a69, #0d3b2d); }
-.window::after { content: ''; position: absolute; inset: -2.8% -3.2%; background: url(/themes/christmas/hex.webp) center / 100% 100%; }
-.window .santa { position: absolute; left: 14%; bottom: 13%; width: 72%; }
+.window::after { content: ''; position: absolute; inset: -2.8% -3.2%; background: url(/themes/christmas/hex.webp?v=2) center / 100% 100%; }
+.window .santa { position: absolute; left: 21%; bottom: 17%; width: 58%; }
 .theme-christmas footer .santa { position: absolute; right: max(20px, calc(50vw - 640px), 4vw); bottom: calc(clamp(32px, 5vw, 72px) + 56px); width: clamp(120px, 13vw, 170px); }
 
 .snowfall { position: fixed; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
