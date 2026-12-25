@@ -36,6 +36,6 @@ const featured = [...posts.filter((p) => p.data.featured), ...posts.filter((p) =
       <address>{site.address}</address>
       <a class="btn" href={directions} target="_blank" rel="noopener">Chỉ đường</a>
     </div>
-    {site.mapUrl && <iframe src={site.mapUrl} title={`Bản đồ: ${site.address}`} loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>}
+    {site.mapUrl && <div class="shot"><iframe src={site.mapUrl} title={`Bản đồ: ${site.address}`} loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>}
   </section>
 </Base>

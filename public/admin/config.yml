@@ -114,6 +114,18 @@ collections:
   - name: settings
     label: Cài đặt trang
     files:
+      - name: theme
+        label: Giao diện (theme)
+        file: /src/data/theme.json
+        fields:
+          - name: active
+            label: Giao diện đang dùng
+            widget: select
+            default: pink
+            hint: Chọn một giao diện rồi bấm lưu. Trang web đổi theo sau 1–2 phút.
+            options:
+              - { label: Hồng (mặc định), value: pink }
+              - { label: Christmas theme, value: christmas }
       - name: site
         label: Thông tin tiệm
         file: /src/data/site.json

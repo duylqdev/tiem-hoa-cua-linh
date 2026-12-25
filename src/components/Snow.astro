@@ -1,0 +1,69 @@
+---
+// Snow falling over the page in the Christmas theme.
+---
+<canvas class="snowfall" aria-hidden="true"></canvas>
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('.snowfall')!;
+  const pen = canvas.getContext('2d')!;
+  const sprite = (size: number, paint: (c: CanvasRenderingContext2D) => void) => {
+    const s = Object.assign(document.createElement('canvas'), { width: size, height: size });
+    const c = s.getContext('2d')!; c.translate(size / 2, size / 2); paint(c);
+    return s;
+  };
+  const soft = sprite(64, (c) => {
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, 32);
+    g.addColorStop(0, '#fff'); g.addColorStop(.45, '#ffffffd9'); g.addColorStop(1, '#fff0');
+    c.fillStyle = g; c.fillRect(-32, -32, 64, 64);
+  });
+  const crystal = sprite(96, (c) => {
+    c.strokeStyle = '#fff'; c.lineWidth = 5; c.lineCap = 'round'; c.shadowColor = '#7fb0c8'; c.shadowBlur = 5;
+    for (let i = 0; i < 6; i++) {
+      c.rotate(Math.PI / 3); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 40);
+      for (const [y, l] of [[18, 9], [29, 8]]) { c.moveTo(-l, y + l); c.lineTo(0, y); c.lineTo(l, y + l); }
+      c.stroke();
+    }
+  });
+
+  let w = 0, h = 0;
+  const fit = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    pen.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  fit();
+  addEventListener('resize', fit);
+
+  const any = (a: number, b: number) => a + Math.random() * (b - a);
+  const flakes = Array.from({ length: w < 760 ? 70 : 150 }, (_, i) => {
+    const near = Math.random() ** 2; // most flakes are far away: small, slow and faint
+    const star = i % 9 === 0;
+    return { x: Math.random(), y: Math.random(), size: star ? any(14, 24) : 4 + near * 13, speed: 28 + near * 62, sway: any(8, 34), pace: any(.4, 1.1), turn: any(-.6, .6), phase: any(0, 6.28), glow: star ? .9 : .55 + near * .4, star, show: 0 };
+  });
+
+  // Flakes fade out over words, where a white dot could be read as a Vietnamese accent.
+  const words = [...document.querySelectorAll('h1, h2, main p, address, time, .cat, .btn, .chips a, .name, .logo, nav a, footer p, footer small')];
+  let last = performance.now();
+  const frame = (now: number) => {
+    const dt = Math.min(now - last, 60) / 1000; last = now;
+    const t = now / 1000, wind = Math.sin(t / 7) * 16;
+    const boxes = words.map((el) => el.getBoundingClientRect()).filter((b) => b.bottom > 0 && b.top < h && b.width);
+    pen.clearRect(0, 0, w, h);
+    for (const f of flakes) {
+      f.y += (f.speed * dt) / h; f.x += (wind * dt) / w;
+      if (f.y > 1.04) { f.y = -.04; f.x = Math.random(); }
+      if (f.x > 1.05) f.x = -.05; else if (f.x < -.05) f.x = 1.05;
+      const x = f.x * w + Math.sin(t * f.pace + f.phase) * f.sway, y = f.y * h, r = f.size / 2 + 6;
+      const covered = boxes.some((b) => x > b.left - r && x < b.right + r && y > b.top - r && y < b.bottom + r);
+      f.show += ((covered ? 0 : 1) - f.show) * Math.min(1, dt * (covered ? 14 : 4));
+      if (f.show < .02) continue;
+      pen.globalAlpha = f.glow * f.show;
+      if (f.star) {
+        pen.save(); pen.translate(x, y); pen.rotate(t * f.turn + f.phase);
+        pen.drawImage(crystal, -f.size / 2, -f.size / 2, f.size, f.size); pen.restore();
+      } else pen.drawImage(soft, x - f.size / 2, y - f.size / 2, f.size, f.size);
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+</script>

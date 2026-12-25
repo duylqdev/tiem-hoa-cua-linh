@@ -24,7 +24,7 @@ const { Content } = await render(post);
   <article class="post band">
     <div class="media">
       {[cover, ...photos].map((src, i) => (
-        <div class="zoom" id={i ? undefined : 'photo'}><Image src={src} alt={i ? `${title}, ảnh ${i + 1}` : title} widths={[500, 900, 1400]} sizes="(max-width: 860px) 100vw, 60vw" loading={i ? 'lazy' : 'eager'} /></div>
+        <div class="shot"><div class="zoom" id={i ? undefined : 'photo'}><Image src={src} alt={i ? `${title}, ảnh ${i + 1}` : title} widths={[500, 900, 1400]} sizes="(max-width: 860px) 100vw, 60vw" loading={i ? 'lazy' : 'eager'} /></div></div>
       ))}
       {video && <video src={video} controls playsinline preload="metadata" aria-label={`Video ${title}`} />}
     </div>

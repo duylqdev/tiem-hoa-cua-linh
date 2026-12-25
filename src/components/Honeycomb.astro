@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import type { Post } from '../data/posts';
+import { name as look } from '../themes';
+import Santa from './Santa.astro';
 interface Props { posts: Post[] }
 // Column and row of each cell; the middle one comes first.
 const cells = [[1, 1], [.5, 0], [1.5, 0], [2, 1], [1.5, 2], [.5, 2], [0, 1]];
@@ -13,4 +15,5 @@ const blanks = [[-.5, 0], [2.5, 0], [-.5, 2], [2.5, 2], [3, 1]];
       <Image src={data.cover} alt={data.title} widths={[300, 600, 900]} style={`object-position:${data.focus}`} sizes="(max-width: 860px) 33vw, 220px" loading="eager" />
     </a>
   ))}
+  {look === 'christmas' && <span class="window"><Santa /></span>}
 </div>

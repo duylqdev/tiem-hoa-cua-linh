@@ -1,0 +1,83 @@
+/* Christmas theme: red, falling snow, Santa. Chosen in the admin page under "Giao diện (theme)". */
+.theme-christmas {
+  --night: #5e0a1a;
+  --snow: #f7fbfd;
+  --pine: #14523f;
+  --gold: #ffd58a;
+  /* the site's own names, re-coloured */
+  --blush: #a1162d;
+  --petal: #7d0f22;
+  --ruby: #7d0f22;
+  --wine: var(--snow); /* words */
+}
+.theme-christmas .btn { background: var(--snow); color: #8c1026; }
+.theme-christmas .btn:hover { background: var(--gold); }
+.theme-christmas .skip, .theme-christmas .toast { background: var(--snow); color: var(--night); }
+.theme-christmas .cat { color: var(--gold); }
+.theme-christmas .chips a { background: #7d0f22; }
+.theme-christmas .chips a:hover { background: #650a1a; }
+.theme-christmas .chips a[aria-current] { background: var(--snow); color: #8c1026; }
+.theme-christmas .mosaic .name { background: linear-gradient(transparent, #2b050de6); padding-bottom: 26px; }
+
+/* Snow lying along the top of a section */
+.theme-christmas :is(.top, .about, footer) { position: relative; }
+.theme-christmas :is(.top, .about, footer)::after { content: ''; position: absolute; z-index: 2; inset: -17px 0 auto; height: 60px; background: url(/themes/christmas/ledge.webp) 0 0 / 440px 60px repeat-x; pointer-events: none; }
+.theme-christmas .top { z-index: 3; padding-bottom: 18px; background: var(--snow); }
+.theme-christmas .top::after { inset: calc(100% - 12px) 0 auto; height: 40px; background-position: 0 -20px; }
+.theme-christmas .top nav { color: var(--night); }
+
+.theme-christmas .hero { background: var(--night); padding-top: clamp(56px, 6vw, 84px); }
+.theme-christmas main > .band:first-child:not(.hero) { padding-top: clamp(84px, 8vw, 104px); }
+.theme-christmas .hero::before { background: linear-gradient(90deg, #6d0c1ef2 24%, #6d0c1ec4 46%, #6d0c1e80 70%); }
+.theme-christmas span.hex::before { opacity: .1; }
+
+/* Fairy lights hung under the header; the two sets take turns to glow */
+.lights { display: none; }
+.theme-christmas .lights { display: block; position: absolute; z-index: 1; inset: 100% 0 auto; height: 64px; overflow: clip; pointer-events: none; }
+.theme-christmas .lights i { position: absolute; inset: 0; background: url(/themes/christmas/lights-a.svg) 50% 0 / 360px 64px repeat-x; animation: glow 1.8s ease-in-out infinite alternate; }
+.theme-christmas .lights i + i { background-image: url(/themes/christmas/lights-b.svg); animation-delay: -1.8s; }
+.theme-christmas .lights::before { content: ''; position: absolute; inset: 0; background: url(/themes/christmas/wire.svg) 50% 0 / 360px 64px repeat-x; }
+@keyframes glow { from { opacity: .4; } to { opacity: 1; } }
+
+.theme-christmas .about { background: var(--pine); }
+.theme-christmas .about, .theme-christmas footer { padding-top: clamp(64px, 7vw, 96px); }
+.theme-christmas footer { background: var(--night); color: var(--snow); }
+.theme-christmas footer .btn { background: var(--snow); color: #8c1026; }
+.theme-christmas footer .btn:hover { background: var(--gold); }
+
+/* Snow resting on every picture. The drawings come from scripts/make-snow.mjs */
+.theme-christmas { --k: 1; }
+.theme-christmas .mosaic { gap: calc(var(--gap) + 14px); }
+.theme-christmas .mosaic li, .theme-christmas .shot { position: relative; }
+.theme-christmas :is(.mosaic li, .shot)::after {
+  content: ''; position: absolute; z-index: 1; pointer-events: none;
+  inset: calc(-14px * var(--k)) calc(-6px * var(--k)) calc(-8px * var(--k));
+  border-radius: 10px;
+  padding: calc(20px * var(--k)) 0 calc(14px * var(--k)); /* the side strips stop inside the top and bottom ones */
+  background:
+    url(/themes/christmas/left.webp) 0 0 / calc(24px * var(--k)) calc(220px * var(--k)) no-repeat round,
+    url(/themes/christmas/right.webp) 100% 0 / calc(24px * var(--k)) calc(220px * var(--k)) no-repeat round,
+    url(/themes/christmas/top.webp) 0 0 / calc(220px * var(--k)) calc(50px * var(--k)) round no-repeat,
+    url(/themes/christmas/bottom.webp) 0 100% / calc(220px * var(--k)) calc(36px * var(--k)) round no-repeat;
+  background-origin: content-box, content-box, border-box, border-box;
+  background-clip: content-box, content-box, border-box, border-box;
+}
+.theme-christmas .media { gap: 34px; }
+.theme-christmas a.hex::after { content: ''; position: absolute; inset: -2.8% -3.2%; background: url(/themes/christmas/hex.webp) center / 100% 100%; pointer-events: none; }
+.theme-christmas a.hex:focus-visible::before { background: var(--gold); }
+
+/* Santa waves from his own window in the honeycomb, and stands at the foot of every page */
+.window { --x: -.5; --y: 2; --w: 33.333cqw; --h: calc(var(--w) * 1.1547); position: absolute; left: calc(var(--x) * var(--w)); top: calc(var(--y) * var(--h) * .75); width: var(--w); height: var(--h); }
+.window::before { content: ''; position: absolute; inset: 2.5%; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: radial-gradient(circle at 50% 40%, #2c8a69, #0d3b2d); }
+.window::after { content: ''; position: absolute; inset: -2.8% -3.2%; background: url(/themes/christmas/hex.webp) center / 100% 100%; }
+.window .santa { position: absolute; left: 17%; bottom: 13%; width: 66%; height: auto; }
+.theme-christmas footer .santa { position: absolute; right: max(20px, calc(50vw - 640px), 4vw); bottom: calc(clamp(32px, 5vw, 72px) + 56px); width: clamp(110px, 13vw, 165px); height: auto; }
+
+.snowfall { position: fixed; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
+@media (max-width: 760px) {
+  .theme-christmas { --k: .8; }
+  .window { --x: 2; --y: -1; }
+  .theme-christmas footer .santa { bottom: 24px; }
+  .theme-christmas .hero::before { background: linear-gradient(#6d0c1ef2 32%, #6d0c1eb8 52%, #6d0c1e73 72%); }
+}
+@media print { .snowfall { display: none; } }

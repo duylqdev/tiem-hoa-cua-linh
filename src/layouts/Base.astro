@@ -3,23 +3,26 @@ import '@fontsource/yeseva-one/400.css';
 import '@fontsource/be-vietnam-pro/400.css';
 import '@fontsource/be-vietnam-pro/600.css';
 import '../styles/global.css';
+import { name as look, theme } from '../themes';
+import Santa from '../components/Santa.astro';
 import site from '../data/site.json';
 import Ask from '../components/Ask.astro';
 import Petals from '../components/Petals.astro';
+import Snow from '../components/Snow.astro';
 import LogoIntro from '../components/LogoIntro.astro';
 interface Props { title?: string; description?: string; image?: string; flower?: string }
 const { title, description = site.intro, image = '/share.jpg', flower } = Astro.props;
 const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.headline}`;
 ---
 <!doctype html>
-<html lang="vi">
+<html lang="vi" class={`theme-${look}`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <title>{full}</title>
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#fff0f3" />
+    <meta name="theme-color" content={theme.bar} />
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -42,6 +45,7 @@ const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.headli
       <a class="logo" href="/"><img src="/logo.png" alt="" width="480" height="394" />{site.name}</a>
       <LogoIntro />
       <nav aria-label="Menu chính"><a href="/#flowers">Mẫu hoa</a><a href="/#about">Giới thiệu</a><a href="#contact">Liên hệ</a></nav>
+      {look === 'christmas' && <div class="lights" aria-hidden="true"><i /><i /></div>}
     </header>
     <main id="main"><slot /></main>
     <footer class="band" id="contact">
@@ -51,8 +55,9 @@ const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.headli
         <p class="actions">{site.contacts.map((c) => <a class="btn" href={c.url} target={c.url.startsWith('http') ? '_blank' : undefined} rel="noopener">{c.label}</a>)}</p>
       </div>
       <small>{site.name}<br />{site.address}</small>
+      {look === 'christmas' && <Santa />}
     </footer>
-    <Petals />
+    {theme.falling === 'snow' ? <Snow /> : <Petals />}
     <Ask flower={flower} float />
     <p class="toast" role="status"></p>
     <script>
