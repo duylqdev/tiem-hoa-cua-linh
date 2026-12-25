@@ -17,7 +17,7 @@
 .theme-christmas .chips a { background: #7d0f22; }
 .theme-christmas .chips a:hover { background: #650a1a; }
 .theme-christmas .chips a[aria-current] { background: var(--snow); color: #8c1026; }
-.theme-christmas .mosaic .name { background: linear-gradient(transparent, #2b050de6); padding-bottom: 26px; }
+.theme-christmas .mosaic .name { background: linear-gradient(transparent, #2b050de6); }
 
 /* Snow lying along the top of a section */
 .theme-christmas :is(.top, .about, footer) { position: relative; }
@@ -63,15 +63,13 @@
 .theme-christmas a.hex:nth-of-type(odd)::after { background: url(/themes/christmas/bell.webp) 50% 0 / 25% no-repeat, url(/themes/christmas/hex.webp?v=2) center / 100% 100%; }
 .theme-christmas a.hex:nth-of-type(even)::after { background: url(/themes/christmas/cane.webp) 50% 0 / 20% no-repeat, url(/themes/christmas/hex.webp?v=2) center / 100% 100%; }
 
-/* A bell or a candy cane on each corner of a picture */
+/* A bell and a candy cane on the top corners of a picture */
 .theme-christmas :is(.mosaic li, .media .shot)::before {
   content: ''; position: absolute; z-index: 2; pointer-events: none; inset: calc(-22px * var(--k)) calc(-15px * var(--k)) calc(-16px * var(--k));
   --bell: calc(50px * var(--k)) calc(55px * var(--k)); --cane: calc(42px * var(--k)) calc(55px * var(--k));
   background:
-    url(/themes/christmas/bell.webp) 0 0 / var(--bell) no-repeat, url(/themes/christmas/cane.webp) 100% 0 / var(--cane) no-repeat,
-    url(/themes/christmas/cane.webp) 0 100% / var(--cane) no-repeat, url(/themes/christmas/bell.webp) 100% 100% / var(--bell) no-repeat;
+    url(/themes/christmas/bell.webp) 0 0 / var(--bell) no-repeat, url(/themes/christmas/cane.webp) 100% 0 / var(--cane) no-repeat;
 }
-.theme-christmas .mosaic .name { padding-inline: calc(36px * var(--k)); }
 .theme-christmas .badge { right: 46px; }
 .theme-christmas a.hex:focus-visible::before { background: var(--gold); }
 
