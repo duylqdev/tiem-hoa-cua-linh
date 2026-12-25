@@ -1,0 +1,16 @@
+---
+// The Tết greeting at the top of the home page, with the days left until Tết.
+import chosen from '../data/theme.json';
+---
+<p class="greeting"><strong>{chosen.greeting}</strong><span></span></p>
+<script>
+  // Mùng 1 in Vietnam, and the goat's year first. Add later years here.
+  const years = [['2027-02-06', 'Đinh Mùi'], ['2028-01-26', 'Mậu Thân'], ['2029-02-13', 'Kỷ Dậu'], ['2030-02-02', 'Canh Tuất']];
+  const today = Date.parse(new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }));
+  for (const [day, year] of years) {
+    const left = Math.round((Date.parse(day) - today) / 864e5);
+    if (left < -9 || left > 90) continue;
+    document.querySelector('.greeting span')!.textContent = left > 0 ? `Còn ${left} ngày nữa là Tết ${year}` : `Mùng ${1 - left} Tết ${year}`;
+    break;
+  }
+</script>

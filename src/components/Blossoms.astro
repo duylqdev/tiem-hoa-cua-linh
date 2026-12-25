@@ -1,0 +1,73 @@
+---
+// Đào and mai petals falling over the page in the Tết theme, and a few fireworks when a visit begins.
+---
+<canvas class="blossoms" aria-hidden="true"></canvas>
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('.blossoms')!;
+  const pen = canvas.getContext('2d')!;
+  let w = 0, h = 0;
+  const fit = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    pen.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  fit();
+  addEventListener('resize', fit);
+
+  const any = (a: number, b: number) => a + Math.random() * (b - a);
+  const shape = new Path2D('M0 10C-9 5-9-5-4-9Q-1-10 0-7Q1-10 4-9C9-5 9 5 0 10Z'), vein = new Path2D('M0 9Q1 2 0-4');
+  const colours = [['#f27a9b', '#d64773'], ['#f9a8bd', '#e2638a'], ['#fcc419', '#e08a00'], ['#e45a83', '#b93160'], ['#f9a8bd', '#e2638a']];
+  const petals = Array.from({ length: w < 760 ? 24 : 46 }, (_, i) => {
+    const near = Math.random();
+    return { x: Math.random(), y: Math.random(), size: .55 + near * .75, speed: 34 + near * 46, sway: any(14, 46), pace: any(.5, 1.2), turn: any(-1.1, 1.1), flip: any(.8, 1.9), phase: any(0, 6.28), colour: colours[i % 5], show: 0 };
+  });
+
+  type Spark = { x: number; y: number; vx: number; vy: number; age: number; life: number; colour: string };
+  let sparks: Spark[] = [];
+  const shells: { at: number; x: number; y: number }[] = [];
+  let seen = false;
+  try { seen = !!sessionStorage.getItem('tet'); sessionStorage.setItem('tet', '1'); } catch {}
+  if (!seen) for (let i = 0; i < 8; i++) shells.push({ at: 900 + i * 620, x: [.2, .72, .45, .88, .1, .6, .32, .8][i], y: any(.14, .42) });
+  const burst = (x: number, y: number) => {
+    const tint = [['#e08a00', '#f6b21c'], ['#d8283a', '#ee9d0a'], ['#e2487a', '#ee9d0a']][Math.floor(Math.random() * 3)], force = Math.min(w, 900) * any(.2, .3);
+    for (let i = 0; i < 64; i++) { const a = (i / 64) * 6.283 + any(-.05, .05), v = force * (i % 2 ? any(.85, 1) : any(.4, .6)); sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, age: 0, life: any(1.4, 2.1), colour: tint[i % 2] }); }
+  };
+
+  // Petals fade out over words, where a small mark could be read as a Vietnamese accent.
+  const words = [...document.querySelectorAll('h1, h2, main p, address, time, .cat, .btn, .chips a, .name, .logo, nav a, footer p, footer small')];
+  const begin = performance.now();
+  let last = begin;
+  const frame = (now: number) => {
+    const dt = Math.min(now - last, 60) / 1000; last = now;
+    const t = now / 1000, wind = 10 + Math.sin(t / 6) * 16;
+    const boxes = words.map((el) => el.getBoundingClientRect()).filter((b) => b.bottom > 0 && b.top < h && b.width);
+    const over = (x: number, y: number, r: number) => boxes.some((b) => x > b.left - r && x < b.right + r && y > b.top - r && y < b.bottom + r);
+    pen.clearRect(0, 0, w, h);
+    for (const p of petals) {
+      p.y += (p.speed * dt) / h; p.x += (wind * dt) / w;
+      if (p.y > 1.04) { p.y = -.04; p.x = Math.random(); }
+      if (p.x > 1.05) p.x = -.05;
+      const x = p.x * w + Math.sin(t * p.pace + p.phase) * p.sway, y = p.y * h, covered = over(x, y, p.size * 10 + 4);
+      p.show += ((covered ? 0 : 1) - p.show) * Math.min(1, dt * (covered ? 14 : 4));
+      if (p.show < .02) continue;
+      pen.save(); pen.globalAlpha = p.show * .95;
+      pen.translate(x, y); pen.rotate(t * p.turn + p.phase); pen.scale(p.size * (.35 + .65 * Math.abs(Math.cos(t * p.flip + p.phase))), p.size);
+      pen.fillStyle = p.colour[0]; pen.fill(shape); pen.strokeStyle = p.colour[1]; pen.lineWidth = 1.2; pen.stroke(vein);
+      pen.restore();
+    }
+    while (shells.length && now - begin > shells[0].at) { const s = shells.shift()!; burst(s.x * w, s.y * h); }
+    if (sparks.length) {
+      pen.lineCap = 'round';
+      for (const s of sparks) {
+        s.age += dt; const drag = Math.exp(-2.3 * dt); s.vx *= drag; s.vy = s.vy * drag + 70 * dt; s.x += s.vx * dt; s.y += s.vy * dt;
+        const k = 1 - s.age / s.life; if (k <= 0) continue;
+        pen.globalAlpha = Math.min(1, k * 1.6) * (over(s.x, s.y, 4) ? .12 : 1); pen.strokeStyle = s.colour; pen.lineWidth = 1.5 + 2.5 * k;
+        pen.beginPath(); pen.moveTo(s.x, s.y); pen.lineTo(s.x - s.vx * .12, s.y - s.vy * .12); pen.stroke();
+      }
+      pen.globalAlpha = 1; sparks = sparks.filter((s) => s.age < s.life);
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+</script>

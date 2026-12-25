@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { mosaic } from './mosaic';
+import { name as look } from '../themes';
 import type { Post } from '../data/posts';
 interface Props { posts: Post[]; seed?: number }
 const { posts, seed } = Astro.props;
@@ -15,6 +16,7 @@ const [m, t, d] = ([2, 3, 4] as const).map((c) => mosaic(posts.length, c, seed))
         {data.video && <span class="badge">Video</span>}
         <span class="name">{data.title}</span>
       </a>
+      {look === 'tet' && <i class="hang" />}
     </li>
   ))}
 </ul>

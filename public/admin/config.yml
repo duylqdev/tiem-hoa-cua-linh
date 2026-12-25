@@ -126,6 +126,11 @@ collections:
             options:
               - { label: Hồng (mặc định), value: pink }
               - { label: Christmas theme, value: christmas }
+              - { label: Tết theme, value: tet }
+          - name: greeting
+            label: Lời chúc Tết
+            default: Chúc Mừng Năm Mới
+            hint: Chỉ hiện ở đầu trang chủ khi đang dùng Tết theme.
       - name: site
         label: Thông tin tiệm
         file: /src/data/site.json

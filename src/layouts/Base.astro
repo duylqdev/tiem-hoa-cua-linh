@@ -9,6 +9,8 @@ import site from '../data/site.json';
 import Ask from '../components/Ask.astro';
 import Petals from '../components/Petals.astro';
 import Snow from '../components/Snow.astro';
+import Blossoms from '../components/Blossoms.astro';
+import Goat from '../components/Goat.astro';
 import LogoIntro from '../components/LogoIntro.astro';
 interface Props { title?: string; description?: string; image?: string; flower?: string }
 const { title, description = site.intro, image = '/share.jpg', flower } = Astro.props;
@@ -46,6 +48,7 @@ const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.headli
       <LogoIntro />
       <nav aria-label="Menu chính"><a href="/#flowers">Mẫu hoa</a><a href="/#about">Giới thiệu</a><a href="#contact">Liên hệ</a></nav>
       {look === 'christmas' && <div class="lights" aria-hidden="true"><i /><i /></div>}
+      {look === 'tet' && <div class="string" aria-hidden="true">{Array.from({ length: 23 }, () => <i />)}</div>}
     </header>
     <main id="main"><slot /></main>
     <footer class="band" id="contact">
@@ -56,9 +59,11 @@ const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.headli
       </div>
       <small>{site.name}<br />{site.address}</small>
       {look === 'christmas' && <Santa />}
+      {look === 'tet' && <Goat />}
     </footer>
     {look === 'christmas' && <><div class="side tree" aria-hidden="true" /><div class="side waving" aria-hidden="true"><i /></div></>}
-    {theme.falling === 'snow' ? <Snow /> : <Petals />}
+    {look === 'tet' && <><div class="side dao" aria-hidden="true" /><div class="side mai" aria-hidden="true" /></>}
+    {theme.falling === 'snow' ? <Snow /> : theme.falling === 'blossoms' ? <Blossoms /> : <Petals />}
     <Ask flower={flower} float />
     <p class="toast" role="status"></p>
     <script>

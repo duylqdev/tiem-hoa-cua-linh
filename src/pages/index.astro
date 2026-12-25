@@ -5,6 +5,8 @@ import Base from '../layouts/Base.astro';
 import Honeycomb from '../components/Honeycomb.astro';
 import Chips from '../components/Chips.astro';
 import Gallery from '../components/Gallery.astro';
+import Greeting from '../components/Greeting.astro';
+import { name as look } from '../themes';
 import site from '../data/site.json';
 import { getPosts } from '../data/posts';
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.address)}`;
@@ -15,6 +17,7 @@ const featured = [...posts.filter((p) => p.data.featured), ...posts.filter((p) =
   <section class="hero band">
     <Image class="backdrop" src={hero} alt="" widths={[800, 1300, 1920]} sizes="(max-width: 760px) 250vw, 100vw" loading="eager" fetchpriority="high" />
     <div>
+      {look === 'tet' && <Greeting />}
       <h1>{site.headline}</h1>
       <p>{site.intro}</p>
       <a class="btn" href="#flowers">Xem các mẫu hoa</a>

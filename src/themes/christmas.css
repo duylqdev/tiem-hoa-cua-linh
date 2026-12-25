@@ -60,15 +60,15 @@
 }
 .theme-christmas .media { gap: 34px; }
 .theme-christmas a.hex::after { content: ''; position: absolute; inset: -2.8% -3.2%; background: url(/themes/christmas/hex.webp?v=2) center / 100% 100%; pointer-events: none; }
-.theme-christmas a.hex:nth-of-type(odd)::after { background: url(/themes/christmas/bell.webp) 50% 0 / 25% no-repeat, url(/themes/christmas/hex.webp?v=2) center / 100% 100%; }
-.theme-christmas a.hex:nth-of-type(even)::after { background: url(/themes/christmas/cane.webp) 50% 0 / 20% no-repeat, url(/themes/christmas/hex.webp?v=2) center / 100% 100%; }
+.theme-christmas a.hex:nth-of-type(odd)::after { background: url(/themes/christmas/bell.svg) 50% 0 / 25% no-repeat, url(/themes/christmas/hex.webp?v=2) center / 100% 100%; }
+.theme-christmas a.hex:nth-of-type(even)::after { background: url(/themes/christmas/cane.svg) 50% 0 / 20% no-repeat, url(/themes/christmas/hex.webp?v=2) center / 100% 100%; }
 
 /* A bell and a candy cane on the top corners of a picture */
 .theme-christmas :is(.mosaic li, .media .shot)::before {
   content: ''; position: absolute; z-index: 2; pointer-events: none; inset: calc(-22px * var(--k)) calc(-15px * var(--k)) calc(-16px * var(--k));
   --bell: calc(50px * var(--k)) calc(55px * var(--k)); --cane: calc(42px * var(--k)) calc(55px * var(--k));
   background:
-    url(/themes/christmas/bell.webp) 0 0 / var(--bell) no-repeat, url(/themes/christmas/cane.webp) 100% 0 / var(--cane) no-repeat;
+    url(/themes/christmas/bell.svg) 0 0 / var(--bell) no-repeat, url(/themes/christmas/cane.svg) 100% 0 / var(--cane) no-repeat;
 }
 .theme-christmas .badge { right: 46px; }
 .theme-christmas a.hex:focus-visible::before { background: var(--gold); }
@@ -83,8 +83,8 @@
 .snowfall { position: fixed; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
 /* Santa and his waving arm are two pictures, the arm behind */
 .santa, .waving { aspect-ratio: 560 / 658; }
-.santa::before, .santa::after, .waving i::before, .waving i::after { content: ''; position: absolute; inset: 0; background: url(/themes/christmas/santa.webp) center / 100% 100%; }
-.santa::before, .waving i::before { background-image: url(/themes/christmas/arm.webp); transform-origin: 27.5% 50.3%; animation: wave .75s ease-in-out infinite alternate; }
+.santa::before, .santa::after, .waving i::before, .waving i::after { content: ''; position: absolute; inset: 0; background: url(/themes/christmas/santa.svg) center / 100% 100%; }
+.santa::before, .waving i::before { background-image: url(/themes/christmas/arm.svg); transform-origin: 27.5% 50.3%; animation: wave .75s ease-in-out infinite alternate; }
 
 /* Wide screens: a tree in the empty space on the left, Santa waving on the right */
 .side { display: none; }
@@ -92,7 +92,7 @@
   .theme-christmas .band { padding-inline: max(4vw, 50vw - 580px); }
   .side { --room: calc(50vw - 580px); display: block; position: fixed; z-index: 3; bottom: 0; width: min(var(--room) - 26px, 300px); pointer-events: none; filter: drop-shadow(0 6px 14px #3a040f80); }
   .side::before { content: ''; position: absolute; z-index: -1; inset: -12% -22% 0; background: radial-gradient(closest-side, #ffd58a40, transparent); }
-  .tree { left: calc((var(--room) - min(var(--room) - 26px, 300px)) / 2); aspect-ratio: 560 / 757; background: url(/themes/christmas/tree.webp) center / 100% 100%; }
+  .tree { left: calc((var(--room) - min(var(--room) - 26px, 300px)) / 2); aspect-ratio: 560 / 757; background: url(/themes/christmas/tree.svg) center / 100% 100%; }
   .waving { right: calc((var(--room) - min(var(--room) - 26px, 300px)) / 2 - 8px); }
   /* one Santa at a time */
   .theme-christmas footer .santa, .window { display: none; }

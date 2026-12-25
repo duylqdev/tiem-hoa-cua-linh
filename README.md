@@ -9,7 +9,7 @@
 
 The file name becomes the page address, e.g. `bo-hoa-ly-xanh.md` is `/hoa/bo-hoa-ly-xanh/`.
 
-- **Themes:** `src/themes/`. The one in use is `src/data/theme.json`, chosen in the admin page under "Giao diện (theme)". To add one, follow the note in `src/themes/index.ts`.
+- **Themes:** `src/themes/`. The one in use is `src/data/theme.json`, chosen in the admin page under "Giao diện (theme)". Drawings: `scripts/draw-themes.mjs` and `scripts/make-snow.mjs`. To add one, follow the note in `src/themes/index.ts`.
 
 ## Add a flower by hand (the admin page does this for you)
 

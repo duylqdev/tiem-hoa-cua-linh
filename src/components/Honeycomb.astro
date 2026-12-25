@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { Post } from '../data/posts';
 import { name as look } from '../themes';
 import Santa from './Santa.astro';
+import Goat from './Goat.astro';
 interface Props { posts: Post[] }
 // Column and row of each cell; the middle one comes first.
 const cells = [[1, 1], [.5, 0], [1.5, 0], [2, 1], [1.5, 2], [.5, 2], [0, 1]];
@@ -16,4 +17,5 @@ const blanks = [[-.5, 0], [2.5, 0], [-.5, 2], [2.5, 2], [3, 1]];
     </a>
   ))}
   {look === 'christmas' && <span class="window"><Santa /></span>}
+  {look === 'tet' && <span class="window"><Goat /></span>}
 </div>

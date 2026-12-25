@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Ask from '../../components/Ask.astro';
 import Gallery from '../../components/Gallery.astro';
 import site from '../../data/site.json';
+import { name as look } from '../../themes';
 import { getPosts, categoryName } from '../../data/posts';
 export async function getStaticPaths() {
   const all = await getPosts();
@@ -24,7 +25,7 @@ const { Content } = await render(post);
   <article class="post band">
     <div class="media">
       {[cover, ...photos].map((src, i) => (
-        <div class="shot"><div class="zoom" id={i ? undefined : 'photo'}><Image src={src} alt={i ? `${title}, ảnh ${i + 1}` : title} widths={[500, 900, 1400]} sizes="(max-width: 860px) 100vw, 60vw" loading={i ? 'lazy' : 'eager'} /></div></div>
+        <div class="shot"><div class="zoom" id={i ? undefined : 'photo'}><Image src={src} alt={i ? `${title}, ảnh ${i + 1}` : title} widths={[500, 900, 1400]} sizes="(max-width: 860px) 100vw, 60vw" loading={i ? 'lazy' : 'eager'} /></div>{look === 'tet' && <i class="hang" />}</div>
       ))}
       {video && <video src={video} controls playsinline preload="metadata" aria-label={`Video ${title}`} />}
     </div>
