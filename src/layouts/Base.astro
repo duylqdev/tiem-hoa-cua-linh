@@ -57,6 +57,7 @@ const full = title ? `${title} · ${site.name}` : `${site.name} · ${site.headli
       <small>{site.name}<br />{site.address}</small>
       {look === 'christmas' && <Santa />}
     </footer>
+    {look === 'christmas' && <><div class="side tree" aria-hidden="true" /><div class="side waving" aria-hidden="true"><i /></div></>}
     {theme.falling === 'snow' ? <Snow /> : <Petals />}
     <Ask flower={flower} float />
     <p class="toast" role="status"></p>
