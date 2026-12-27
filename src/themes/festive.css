@@ -1,4 +1,4 @@
-/* The layout shared by the Tết, Valentine and 8/3 themes: scalloped edges, things hung on a string,
+/* The layout shared by all event themes but Christmas: scalloped edges, things hung on a string,
    a garland on top of every picture, a guest in the honeycomb and a figure on each side.
    Each theme's own file gives the colours and pictures. The pictures come from scripts/draw-themes.mjs */
 .festive { --k: 1; }

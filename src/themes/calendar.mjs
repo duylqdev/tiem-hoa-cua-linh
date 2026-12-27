@@ -16,6 +16,9 @@ const events = [
   { theme: 'tet', day: 'tet', after: 6, keep: 4 }, // until mùng 7, and at least until mùng 5
   { theme: 'valentine', day: '02-14', after: 0 },
   { theme: 'women', day: '03-08', after: 0 },
+  { theme: 'children', day: '06-01', after: 0 },
+  { theme: 'vietwomen', day: '10-20', after: 0 }, // Vietnamese Women's Day
+  { theme: 'teachers', day: '11-20', after: 0 }, // Vietnamese Teachers' Day
 ];
 
 /** Today in Vietnam, like 2027-02-06 */

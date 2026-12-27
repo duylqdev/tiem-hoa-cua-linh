@@ -1,13 +1,14 @@
 ---
 // What drifts over the page in a festive theme. Blossoms: đào and mai petals, and a few fireworks when a visit begins.
-// Hearts: they rise. Spring: petals, and butterflies that fly across.
+// Hearts and balloons rise. Spring: petals, and butterflies that fly across. Lotus: its petals, and dragonflies.
+// Autumn: yellow leaves, and paper planes.
 interface Props { kind: string }
 ---
 <canvas class="adrift" data-kind={Astro.props.kind} aria-hidden="true"></canvas>
 <script>
   const canvas = document.querySelector<HTMLCanvasElement>('.adrift')!;
   const pen = canvas.getContext('2d')!;
-  const kind = canvas.dataset.kind, rising = kind === 'hearts';
+  const kind = canvas.dataset.kind, rising = kind === 'hearts' || kind === 'balloons';
   let w = 0, h = 0;
   const fit = () => {
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -19,14 +20,19 @@ interface Props { kind: string }
   addEventListener('resize', fit);
 
   const any = (a: number, b: number) => a + Math.random() * (b - a);
-  const shape = new Path2D(rising ? 'M0 10C-13-1-11-10-5-10C-2-10-1-8 0-6C1-8 2-10 5-10C11-10 13-1 0 10Z' : 'M0 10C-9 5-9-5-4-9Q-1-10 0-7Q1-10 4-9C9-5 9 5 0 10Z'), vein = new Path2D('M0 9Q1 2 0-4');
+  const shape = new Path2D(kind === 'balloons' ? 'M0 10C-7 6-10 0-10-5A10 10 0 0 1 10-5C10 0 7 6 0 10L-2.5 13H2.5Z' : kind === 'lotus' ? 'M0 13C-8 7-8-5 0-13C8-5 8 7 0 13Z' : kind === 'autumn' ? 'M0 11C-10 5-8-6 0-12C8-6 10 5 0 11Z' : rising ? 'M0 10C-13-1-11-10-5-10C-2-10-1-8 0-6C1-8 2-10 5-10C11-10 13-1 0 10Z' : 'M0 10C-9 5-9-5-4-9Q-1-10 0-7Q1-10 4-9C9-5 9 5 0 10Z'), vein = new Path2D(kind === 'autumn' ? 'M0 15V-7M0 5L-4 1M0 5L4 1M0-1L-3-4M0-1L3-4' : 'M0 9Q1 2 0-4');
+  const string = new Path2D('M0 13Q5 19 0 25T0 36'), shine = new Path2D('M-6-5Q-6-10-2-11.5');
+  const fold = [['#ffffff', 'M18-8L-18-1L-6 4Z'], ['#b9c9dd', 'M18-8L-6 4L-4 13Z'], ['#e3ebf5', 'M18-8L0 6L9 11Z']].map(([c, d]) => [c, new Path2D(d)] as const), gauze = new Path2D('M0-3C-7-10-18-10-19-6C-18-2-7-1 0-2C-7 0-16 4-15 7C-12 9-5 4 0 0Z'), tail = new Path2D('M0-6V17');
   const wings = new Path2D('M0 0C-3-11-16-13-17-6C-17 1-8 4 0 1C-8 3-13 8-10 12C-6 15-1 8 0 2Z'), body = new Path2D('M0-4V8M0-5L-3-10M0-5L3-10');
-  const colours = rising ? [['#f4497f'], ['#ffffff'], ['#d92e69'], ['#ff7fa5'], ['#fff0f5']]
+  const colours = kind === 'balloons' ? [['#ff6f5b', '#c94a39'], ['#ffd24a', '#d9a51f'], ['#4fc3a1', '#2f9f80'], ['#4aa8e0', '#2b7fb8'], ['#f79ac0', '#d96a99']]
+    : kind === 'lotus' ? [['#f7b1bb', '#ee8296'], ['#fdd9da', '#f2a3b0'], ['#ee8296', '#d9647c'], ['#f7b1bb', '#ee8296'], ['#fff0ec', '#f2b3ba']]
+    : kind === 'autumn' ? [['#ffc52e', '#d9920f'], ['#e2803a', '#b0561c'], ['#f6a93b', '#c97818'], ['#c9b03f', '#93801f'], ['#ffd866', '#dca21c']]
+    : rising ? [['#f4497f'], ['#ffffff'], ['#d92e69'], ['#ff7fa5'], ['#fff0f5']]
     : kind === 'spring' ? [['#ffb0c4', '#e56a8d'], ['#c4a6ea', '#8a5cc0'], ['#f7cf4e', '#d9a51f'], ['#ffffff', '#cdbde6'], ['#f79ab4', '#d9557c']]
     : [['#f27a9b', '#d64773'], ['#f9a8bd', '#e2638a'], ['#fcc419', '#e08a00'], ['#e45a83', '#b93160'], ['#f9a8bd', '#e2638a']];
-  const petals = Array.from({ length: w < 760 ? 24 : 46 }, (_, i) => {
+  const petals = Array.from({ length: (w < 760 ? 24 : 46) * (kind === 'balloons' ? .5 : 1) }, (_, i) => {
     const near = Math.random();
-    return { x: Math.random(), y: Math.random(), size: .55 + near * .75, speed: 34 + near * 46, sway: any(14, 46), pace: any(.5, 1.2), turn: any(-1.1, 1.1), flip: any(.8, 1.9), phase: any(0, 6.28), colour: colours[i % 5], show: 0, fly: kind === 'spring' && i % 6 === 0 };
+    return { x: Math.random(), y: Math.random(), size: .55 + near * .75, speed: 34 + near * 46, sway: any(14, 46), pace: any(.5, 1.2), turn: any(-1.1, 1.1), flip: any(.8, 1.9), phase: any(0, 6.28), colour: colours[i % 5], show: 0, fly: (kind === 'spring' && i % 6 === 0) || ((kind === 'lotus' || kind === 'autumn') && i % 9 === 0) };
   });
 
   type Spark = { x: number; y: number; vx: number; vy: number; age: number; life: number; colour: string };
@@ -59,6 +65,16 @@ interface Props { kind: string }
       if (p.show < .02) continue;
       pen.save(); pen.globalAlpha = p.show * .95;
       if (p.fly) {
+        if (kind === 'autumn') {
+          pen.translate(x, y); pen.rotate(Math.cos(t * .7 + p.phase) * .3); pen.scale(p.size * 1.25, p.size * 1.25);
+          for (const [c, part] of fold) { pen.fillStyle = c; pen.fill(part); }
+          pen.restore(); continue;
+        }
+        if (kind === 'lotus') {
+          pen.translate(x, y); pen.rotate(1.35 + Math.sin(t * .7 + p.phase) * .25); pen.scale(p.size * 1.45, p.size * 1.45); pen.fillStyle = '#5fb8ab';
+          for (const side of [1, -1]) { pen.save(); pen.scale(side * (.75 + .25 * Math.sin(t * 22 + p.phase)), 1); pen.fill(gauze); pen.restore(); }
+          pen.strokeStyle = '#c2402f'; pen.lineWidth = 2.6; pen.lineCap = 'round'; pen.stroke(tail); pen.restore(); continue;
+        }
         const s = p.size * 1.15, flap = .3 + .7 * Math.abs(Math.sin(t * 7 + p.phase));
         pen.translate(x, y); pen.rotate(.35 + Math.sin(t * .7 + p.phase) * .3); pen.fillStyle = p.colour[1];
         for (const side of [1, -1]) { pen.save(); pen.scale(side * s * flap, s); pen.fill(wings); pen.restore(); }
@@ -67,6 +83,10 @@ interface Props { kind: string }
       }
       if (rising) {
         pen.translate(x, y); pen.rotate(Math.sin(t * p.pace + p.phase) * .35); pen.scale(p.size, p.size);
+        if (kind === 'balloons') {
+          pen.scale(1.25, 1.25); pen.strokeStyle = p.colour[1]; pen.lineWidth = 1; pen.stroke(string); pen.fillStyle = p.colour[0]; pen.fill(shape);
+          pen.strokeStyle = '#ffffffa0'; pen.lineWidth = 2; pen.lineCap = 'round'; pen.stroke(shine); pen.restore(); continue;
+        }
         pen.globalAlpha *= .85; pen.fillStyle = p.colour[0]; pen.fill(shape); pen.restore(); continue;
       }
       pen.translate(x, y); pen.rotate(t * p.turn + p.phase); pen.scale(p.size * (.35 + .65 * Math.abs(Math.cos(t * p.flip + p.phase))), p.size);

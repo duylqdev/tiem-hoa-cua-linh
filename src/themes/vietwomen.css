@@ -1,0 +1,16 @@
+/* 20/10 theme (Vietnamese Women's Day): a lotus pond in peach, coral and jade, with a lady in áo dài and khăn vấn, and a mother and daughter */
+.theme-vietwomen {
+  --blush: #fff1ea; --petal: #ffcdbb; --rose: #f9b7a3; --ruby: #a3301f; --wine: #4a1f1c; /* the site's own names, re-coloured */
+  --btn: #c2402f; --btn-text: #fff; --btn-hover: #9c2f21; --chip: #cfe9e0; --chip-hover: #b5dccf;
+  --bar: #17756b; --bar-text: #fff; --plaque: #fffaf5; --trim: #ffc0ab;
+  --hero: #ffe0d3; --fade: #fff1eaf7 24%, #ffe6dbd1 46%, #ffd3c370 70%; --fade-phone: #fff1eaf7 34%, #ffe6dbcc 54%, #ffd3c380 72%;
+  --card: #17756b; --card-title: #ffe0a3; --window: #fff4ec, #9ed6c8;
+  --foot: #0f4a46; --foot-text: #eefaf6; --foot-btn: #ffc0ab; --foot-btn-text: #4a1f1c;
+  --edge: url(/themes/vietwomen/edge.svg); --edge-about: url(/themes/vietwomen/edge-about.svg); --edge-footer: url(/themes/vietwomen/edge-footer.svg);
+  --wire: url(/themes/vietwomen/string.svg); --pendant: url(/themes/vietwomen/hat.svg);
+  --branch: url(/themes/vietwomen/branch.svg); --hex: url(/themes/vietwomen/hex.svg); --hang-left: url(/themes/vietwomen/lotus.svg); --hang-right: url(/themes/vietwomen/fan.svg);
+  --guest: url(/themes/vietwomen/guest.svg); --guest-move: url(/themes/vietwomen/guest-move.svg); --guest-pivot: 77% 79%; --guest-motion: tilt 1.4s ease-in-out infinite alternate;
+  --left: url(/themes/vietwomen/left.svg); --left-move: url(/themes/vietwomen/left-move.svg); --left-pivot: 20% 16%; --left-motion: hover 1.5s ease-in-out infinite alternate;
+  --right: url(/themes/vietwomen/right.svg); --right-move: url(/themes/vietwomen/right-move.svg); --right-pivot: 42% 43.5%; --right-motion: tilt 1.1s ease-in-out infinite alternate;
+}
+@keyframes tilt { from { rotate: -5deg; } to { rotate: 5deg; } }

@@ -1,0 +1,15 @@
+/* 20/11 theme (Vietnamese Teachers' Day): sunflowers and chalkboard green, with books and a globe, a teacher and an owl */
+.theme-teachers {
+  --blush: #fff8e6; --petal: #ffe3a1; --rose: #ffd05e; --ruby: #a8432a; --wine: #40291a; /* the site's own names, re-coloured */
+  --btn: #2c6650; --btn-text: #fff; --btn-hover: #1f4d3c; --chip: #ffe3a1; --chip-hover: #ffd677;
+  --bar: #f9c942; --bar-text: #40291a; --plaque: #fffdf6; --trim: #e2803a;
+  --hero: #ffedbf; --fade: #fff8e6f7 24%, #fff0cbd1 46%, #ffe5a870 70%; --fade-phone: #fff8e6f7 34%, #fff0cbcc 54%, #ffe5a880 72%;
+  --card: #2c6650; --card-title: #ffd95e; --window: #fff7dc, #f7c65a;
+  --foot: #214f3f; --foot-text: #f4f8ee; --foot-btn: #f9c942; --foot-btn-text: #40291a;
+  --edge: url(/themes/teachers/edge.svg); --edge-about: url(/themes/teachers/edge-about.svg); --edge-footer: url(/themes/teachers/edge-footer.svg);
+  --wire: url(/themes/teachers/string.svg); --pendant: url(/themes/teachers/pencil.svg);
+  --branch: url(/themes/teachers/branch.svg); --hex: url(/themes/teachers/hex.svg); --hang-left: url(/themes/teachers/apple.svg); --hang-right: url(/themes/teachers/paper.svg);
+  --guest: url(/themes/teachers/guest.svg); --guest-move: url(/themes/teachers/guest-move.svg); --guest-pivot: 71.4% 60%; --guest-motion: beckon .8s ease-in-out infinite alternate;
+  --left: url(/themes/teachers/left.svg); --left-move: url(/themes/teachers/left-move.svg); --left-pivot: 36% 14%; --left-motion: hover 1.8s ease-in-out infinite alternate;
+  --right: url(/themes/teachers/right.svg); --right-move: url(/themes/teachers/right-move.svg); --right-pivot: 59% 51.6%; --right-motion: tilt 1.2s ease-in-out infinite alternate;
+}

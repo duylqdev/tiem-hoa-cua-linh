@@ -1,0 +1,16 @@
+/* 1/6 theme: a sunny sky with an elephant and balloons, a child with a pinwheel and a chick in a paper boat */
+.theme-children {
+  --blush: #e6f5ff; --petal: #ffe58f; --rose: #ffd24a; --ruby: #1a5fa8; --wine: #143257; /* the site's own names, re-coloured */
+  --btn: #cf3a2a; --btn-text: #fff; --btn-hover: #a92b1e; --chip: #c5e8fb; --chip-hover: #a9dcf8;
+  --bar: #6cc7f2; --bar-text: #143257; --plaque: #fff; --trim: #ffd24a;
+  --hero: #c3e8fc; --fade: #e6f5fff7 24%, #d3eefed1 46%, #b5e2fa70 70%; --fade-phone: #e6f5fff7 34%, #d3eefecc 54%, #b5e2fa80 72%;
+  --card: #1a5fa8; --card-title: #ffe58f; --window: #f2faff, #8fd3f5;
+  --foot: #14457d; --foot-text: #eef7ff; --foot-btn: #ffd24a; --foot-btn-text: #143257;
+  --edge: url(/themes/children/edge.svg); --edge-about: url(/themes/children/edge-about.svg); --edge-footer: url(/themes/children/edge-footer.svg);
+  --wire: url(/themes/children/string.svg); --pendant: url(/themes/children/candy.svg);
+  --branch: url(/themes/children/branch.svg); --hex: url(/themes/children/hex.svg); --hang-left: url(/themes/children/pinwheel.svg); --hang-right: url(/themes/children/kite.svg);
+  --guest: url(/themes/children/guest.svg); --guest-move: url(/themes/children/guest-move.svg); --guest-pivot: 79.3% 18.2%; --guest-motion: spin 24s linear infinite;
+  --left: url(/themes/children/left.svg); --left-move: url(/themes/children/left-move.svg); --left-pivot: 79.3% 77.2%; --left-motion: drift 3s ease-in-out infinite alternate;
+  --right: url(/themes/children/right.svg); --right-move: url(/themes/children/right-move.svg); --right-pivot: 81.4% 22.2%; --right-motion: spin 5s linear infinite;
+}
+@keyframes spin { to { rotate: 1turn; } }
