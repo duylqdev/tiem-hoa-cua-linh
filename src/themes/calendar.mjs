@@ -7,7 +7,7 @@ export const tet = [
 ];
 
 /** A theme starts this many days before its event. */
-export const DAYS_BEFORE = 7;
+export const DAYS_BEFORE = 10;
 
 // theme, its day each year (or 'tet'), how many days it stays afterwards,
 // and for how many of those it is kept even when the next event is near (that event still gets its own day)

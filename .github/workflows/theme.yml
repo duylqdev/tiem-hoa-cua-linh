@@ -1,4 +1,4 @@
-# Puts on the theme of the next event 7 days before it. The dates are in src/themes/calendar.mjs
+# Puts on the theme of the next event 10 days before it. The dates are in src/themes/calendar.mjs
 name: Theme by date
 on:
   schedule: # 00:07 and 06:07 in Vietnam; the second is there in case GitHub skips the first
