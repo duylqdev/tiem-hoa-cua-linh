@@ -118,11 +118,16 @@ collections:
         label: Giao diện (theme)
         file: /src/data/theme.json
         fields:
+          - name: auto
+            label: Tự động đổi theo ngày lễ
+            widget: boolean
+            default: true
+            hint: Khi bật, trang tự đổi giao diện trước mỗi dịp 7 ngày (Giáng sinh, Tết, 14/02, 8/3), hết dịp thì về giao diện chọn bên dưới. Muốn tự chọn bằng tay thì tắt đi.
           - name: active
-            label: Giao diện đang dùng
+            label: Giao diện ngày thường
             widget: select
             default: pink
-            hint: Chọn một giao diện rồi bấm lưu. Trang web đổi theo sau 1–2 phút.
+            hint: Dùng cho những ngày không có dịp lễ, hoặc luôn dùng khi đã tắt tự động. Trang web đổi theo sau 1–2 phút.
             options:
               - { label: Hồng (mặc định), value: pink }
               - { label: Christmas theme, value: christmas }

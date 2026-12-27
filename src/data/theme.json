@@ -1,5 +1,6 @@
 {
-  "active": "christmas",
+  "auto": true,
+  "active": "pink",
   "greeting": "Chúc Mừng Năm Mới",
   "greetingValentine": "Valentine ngọt ngào",
   "greetingWomen": "Chúc mừng ngày 8/3"

@@ -1,0 +1,29 @@
+# Puts on the theme of the next event 7 days before it. The dates are in src/themes/calendar.mjs
+name: Theme by date
+on:
+  schedule: # 00:07 and 06:07 in Vietnam; the second is there in case GitHub skips the first
+    - cron: '7 17 * * *'
+    - cron: '7 23 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/theme.yml, scripts/theme-today.mjs, src/themes/calendar.mjs]
+permissions:
+  contents: write
+concurrency: theme
+jobs:
+  theme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/theme-today.mjs
+      - name: Save, so that Cloudflare builds the site again
+        run: |
+          git add src/data/today.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Theme by date'
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

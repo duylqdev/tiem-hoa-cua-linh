@@ -5,13 +5,12 @@ const { greeting, day } = theme.festive!;
 ---
 <p class="greeting" data-day={JSON.stringify(day)}><strong>{greeting}</strong><span></span></p>
 <script>
+  import { daysUntil, tet, today } from '../themes/calendar.mjs';
   const box = document.querySelector<HTMLElement>('.greeting')!;
   const day: 'tet' | [string, string] = JSON.parse(box.dataset.day!);
-  const now = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' });
-  // Mùng 1 in Vietnam. Add later years here.
-  const tet = [['2027-02-06', 'Tết Đinh Mùi'], ['2028-01-26', 'Tết Mậu Thân'], ['2029-02-13', 'Tết Kỷ Dậu'], ['2030-02-02', 'Tết Canh Tuất']];
+  const now = today();
   for (const [date, name] of day === 'tet' ? tet : [[`${now.slice(0, 4)}-${day[0]}`, day[1]], [`${+now.slice(0, 4) + 1}-${day[0]}`, day[1]]]) {
-    const left = Math.round((Date.parse(date) - Date.parse(now)) / 864e5);
+    const left = daysUntil(date, now);
     if (left > 90 || left < (day === 'tet' ? -9 : 0)) continue;
     box.querySelector('span')!.textContent = left > 0 ? `Còn ${left} ngày nữa là ${name}` : day === 'tet' ? `Mùng ${1 - left} ${name}` : 'Hôm nay là ngày đặc biệt!';
     break;

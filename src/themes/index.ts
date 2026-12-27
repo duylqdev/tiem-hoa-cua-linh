@@ -1,7 +1,10 @@
-// The looks the site can wear. The one in use is chosen in the admin page (saved in data/theme.json).
+// The looks the site can wear. With `auto` on, an event's theme shows around its day (see calendar.mjs);
+// the rest of the time, or with `auto` off, it is the one chosen in the admin page (saved in data/theme.json).
 // To add one like Tết, Valentine or 8/3: copy themes/tet.css to themes/<name>.css and give it its own colours and pictures,
-// add it here with `festive`, and add it to the "Giao diện" list in public/admin/config.yml.
+// add it here with `festive`, add it to the "Giao diện" list in public/admin/config.yml,
+// and give it a day in calendar.mjs.
 import chosen from '../data/theme.json';
+import { eventTheme, today } from './calendar.mjs';
 import './christmas.css';
 import './festive.css';
 import './tet.css';
@@ -18,5 +21,7 @@ const themes = {
   valentine: { bar: '#d92e69', falling: 'hearts', festive: { greeting: chosen.greetingValentine, day: ['02-14', 'Valentine'] } },
   women: { bar: '#cdb8ee', falling: 'spring', festive: { greeting: chosen.greetingWomen, day: ['03-08', '8/3'] } },
 } satisfies Record<string, Theme>;
-export const name = (chosen.active in themes ? chosen.active : 'pink') as keyof typeof themes;
+// THEME_DATE=2027-02-06 npm run build shows how the site will look on that day
+const wanted = (chosen.auto && eventTheme(process.env.THEME_DATE || today())) || chosen.active;
+export const name = (wanted in themes ? wanted : 'pink') as keyof typeof themes;
 export const theme: Theme = themes[name];
